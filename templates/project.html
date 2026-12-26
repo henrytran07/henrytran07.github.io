@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, tags %}
+{% set study = project.case_study %}
+{% set parts = [
+  ("problem", "Problem", study.problem),
+  ("approach", "Approach", study.approach),
+  ("implementation", "Implementation", study.implementation),
+  ("challenges", "Challenges", study.challenges),
+  ("results", "Results", study.results)
+] %}
+
+{% block content %}
+<article class="page wrap">
+  <header class="page__header">
+    <a class="text-link page__back" href="/#projects">{{ icon("back") }}Projects</a>
+    <p class="page__eyebrow"><span>{{ project.categories | join(", ") }}</span><span>{{ project.date }}</span></p>
+    <h1 class="page__title page__title--long">{{ project.name }}</h1>
+    <p class="page__deck">{{ project.description }}</p>
+    <div class="button-row">
+      <a class="button button--primary" href="{{ project.link }}" rel="noopener">{{ icon("github") }}View the code</a>
+      {% if project.demo %}
+      <a class="button button--secondary" href="{{ project.demo }}" rel="noopener">{{ icon("external") }}Open the live demo</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <dl class="facts">
+    <div><dt>Team</dt><dd>{{ project.team | join(", ") }}</dd></div>
+    <div><dt>Built</dt><dd>{{ project.date }}</dd></div>
+    <div><dt>Stack</dt><dd>{{ project.skills | join(", ") }}</dd></div>
+  </dl>
+
+  <div class="rows" style="margin-top: var(--space-7)">
+    {% if project.role %}
+    <section class="row" aria-labelledby="project-role">
+      <h2 class="row__title" id="project-role">My role</h2>
+      <p class="prose">{{ project.role }}</p>
+    </section>
+    {% endif %}
+    {% for id, title, items in parts %}
+    <section class="row" aria-labelledby="project-{{ id }}">
+      <h2 class="row__title" id="project-{{ id }}">{{ title }}</h2>
+      <div class="row__body">
+        {% if items | length == 1 or id in ("problem", "approach") %}
+        <div class="prose">
+          {% for item in items %}
+          <p>{{ item }}</p>
+          {% endfor %}
+        </div>
+        {% else %}
+        <ul class="bullets">
+          {% for item in items %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if id == "results" and study.figures %}
+        <div class="figure-grid">
+          {% for figure in study.figures %}
+          <figure class="figure figure--light">
+            <img src="{{ figure.src }}" width="{{ figure.width }}" height="{{ figure.height }}" alt="{{ figure.alt }}" loading="lazy" decoding="async">
+            <figcaption>{{ figure.caption }}</figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+
+  <nav class="more" aria-label="Other projects">
+    {% for other in projects if other.slug != project.slug %}
+    <a href="{{ other.path }}"><span>{{ other.categories | join(", ") }}</span><strong>{{ other.name }}</strong></a>
+    {% endfor %}
+  </nav>
+</article>
+{% endblock %}

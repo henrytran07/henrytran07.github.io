@@ -1,0 +1,48 @@
+{
+  "slug": "before-you-scale",
+  "title": "Before You Scale: The Cost of Supervision Mismatch in PRM Distillation",
+  "short_title": "Before you scale",
+  "deck": "The cost of supervision mismatch in PRM distillation",
+  "venue": "COLM 2026 ER Workshop",
+  "venue_location": "San Francisco",
+  "status": "Accepted",
+  "year": "2026",
+  "authors": ["Saksham Kapoor", "Henry Tran", "Edward Lue Chee Lip", "Charlotte Le"],
+  "me": "Henry Tran",
+  "summary": "We tested whether a small verifier model learns better when its teacher can see a worked solution while scoring each reasoning step. The teacher did benefit from the extra information, but the 1.5B student never inherited it: both training conditions were statistically indistinguishable, and neither beat a majority-vote baseline.",
+  "contributions": [
+    "Built a PRM distillation pipeline training Qwen2.5-1.5B/3B verifiers with LoRA score and score-plus-critique heads on step-level labels from a Gemma-4-26B teacher, evaluated on 6,505 ProcessBench-MATH steps by ROC-AUC/PR-AUC with sequence-cluster bootstrap over 4 seeds.",
+    "Ran fixed-student ablations to trace a failed distillation to label rendering rather than model capacity, recovering 0.61 → 0.74 ROC-AUC at 0.3 GPU-hours versus a ~15 GPU-hour recipe sweep."
+  ],
+  "links": [
+    {"label": "Paper on OpenReview", "icon": "file", "href": "https://openreview.net/forum?id=gKNwyhDxPk"},
+    {"label": "PDF", "icon": "file", "href": "https://github.com/edward-lcl/feedback-distillation/blob/b80a1d0df7235c72a68c031f6985d747d56f3bca/paper/slfd_colm_er_final.pdf"},
+    {"label": "Code", "icon": "github", "href": "https://github.com/edward-lcl/feedback-distillation"}
+  ],
+  "sections": [
+    {
+      "id": "why",
+      "title": "Why I worked on it",
+      "body": [
+        "I started this project in the summer of 2025, exploring whether a smaller model could be taught by a larger one to give feedback as effectively as a pair of larger models. The work paused for a stretch and picked back up in June 2026, and the resulting paper was accepted to the COLM 2026 ER Workshop.",
+        "What drew me in was a finding in the prior work we built on: feedback from two models tailors the response better for the student model. What we found was the opposite of what we expected. The teacher did benefit from the extra information, but the student never inherited that richness in our setup."
+      ]
+    },
+    {
+      "id": "methodology",
+      "title": "Methodology",
+      "body": [
+        "The paper compared two sources of supervision for a small verifier model. In the privileged condition, the teacher could see a worked solution while scoring the steps of a candidate reasoning trace. In the non-privileged condition, the teacher scored the same traces without that reference.",
+        "Either way the 1.5B student never sees the worked solution. Both trained verifiers were then measured against a majority-vote baseline, and the two conditions had statistically indistinguishable results. Neither of them beat the baseline."
+      ]
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "body": [
+        "What I take from this paper is that a better-informed teacher does not automatically produce a better-taught student. Buying more privileged labels would not have fixed that, because the problem was the transfer, not the volume.",
+        "The follow-up sharpens the point: a 3B verifier learns substantially better from format-matched gold supervision, while the generated teacher labels stay weak at both student sizes. Scaling the student is not the fix. The question is what has to change about the feedback so its information survives the handoff."
+      ]
+    }
+  ]
+}

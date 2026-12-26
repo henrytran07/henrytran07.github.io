@@ -1,41 +1,33 @@
 import os
-from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, Request, status
+from fastapi.exception_handlers import http_exception_handler
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from .chat import MODEL_ID, router
-
-BASE = Path(__file__).resolve().parent.parent
+from .chat import ALLOWED_ORIGINS, MODEL_ID, router
+from .site import BASE, NOT_FOUND, pages, render
 
 load_dotenv(BASE / ".env")
 
-ALLOWED_ORIGINS = [
-    "https://henrytran07.github.io",
-    "https://henrytran07-github-io.vercel.app",
-    "http://localhost:8000",
-    "http://127.0.0.1:8000",
-    "http://localhost:5501",
-    "http://127.0.0.1:5501",
-]
+STATIC_DIRS = ["static", "data", "cv_doc", "files"]
+ROOT_FILES = ["robots.txt", "sitemap.xml", "favicon.ico", "google2a451ffc175dbe6b.html"]
 
-STATIC_DIRS = ["static", "scripts", "data", "cv_doc", "images", "style", "files"]
-
-app = FastAPI(title="henrytran07.github.io", docs_url=None, redoc_url=None)
+app = FastAPI(title="henrytran07.github.io", docs_url=None, redoc_url=None, openapi_url=None)
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Content-Type"],
+    expose_headers=["Retry-After"],
+    max_age=600,
 )
 
 app.include_router(router)
-
-templates = Jinja2Templates(directory=str(BASE / "templates"))
 
 for folder in STATIC_DIRS:
     directory = BASE / folder
@@ -43,39 +35,31 @@ for folder in STATIC_DIRS:
         app.mount(f"/{folder}", StaticFiles(directory=str(directory)), name=folder)
 
 
-def render(request: Request, name: str):
-    return templates.TemplateResponse(request, name, {"api_base": ""})
+def page_route(page):
+    def view():
+        return HTMLResponse(render(page))
+
+    return view
 
 
-@app.get("/")
-def get_home(request: Request):
-    return render(request, "home.html")
+for page in pages():
+    path = page["path"]
+    app.add_api_route(path, page_route(page), methods=["GET"], include_in_schema=False)
+    if path != "/":
+        app.add_api_route(path.rstrip("/"), page_route(page), methods=["GET"], include_in_schema=False)
 
 
-@app.get("/cv")
-@app.get("/cv/")
-def get_cv(request: Request):
-    return render(request, "cv.html")
+def root_file(name):
+    def view():
+        return FileResponse(BASE / name)
 
-@app.get("/before-you-scale")
-@app.get("/before-you-scale/")
-def get_bys(request: Request):
-    return render(request, "before-you-scale.html")
+    return view
 
-@app.get("/mtsac-robotics")
-@app.get("/mtsac-robotics/")
-def get_bys(request: Request):
-    return render(request, "mtsac-robotics.html")
 
-@app.get("/mtsac-robotics/team-stats")
-@app.get("/mtsac-robotics/team-stats/")
-def get_bys(request: Request):
-    return render(request, "team-stats.html")
+for name in ROOT_FILES:
+    if (BASE / name).is_file():
+        app.add_api_route(f"/{name}", root_file(name), methods=["GET"], include_in_schema=False)
 
-@app.get("/misc")
-@app.get("/misc/")
-def get_misc(request: Request):
-    return render(request, "misc.html")
 
 @app.get("/api/health", status_code=status.HTTP_200_OK)
 @app.get("/health", status_code=status.HTTP_200_OK)
@@ -86,19 +70,10 @@ def health_status():
         "key_loaded": bool(os.environ.get("GROQ_API_KEY")),
     }
 
-from fastapi.responses import JSONResponse
 
-
-@app.api_route("/{full_path:path}", methods=["GET", "POST"])
-def fallback(request: Request, full_path: str):
-    return JSONResponse(
-        status_code=404,
-        content={
-            "seen_path": request.url.path,
-            "root_path": request.scope.get("root_path"),
-            "method": request.method,
-            "registered": sorted(
-                route.path for route in app.routes if hasattr(route, "path")
-            ),
-        },
-    )
+@app.exception_handler(StarletteHTTPException)
+async def http_error(request: Request, error: StarletteHTTPException):
+    wants_page = request.method == "GET" and not request.url.path.startswith("/api/")
+    if error.status_code == status.HTTP_404_NOT_FOUND and wants_page:
+        return HTMLResponse(render(NOT_FOUND), status_code=status.HTTP_404_NOT_FOUND)
+    return await http_exception_handler(request, error)

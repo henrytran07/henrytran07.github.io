@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+
+{% block content %}
+<article class="page wrap">
+  <header class="page__header">
+    <a class="text-link page__back" href="/mtsac-robotics/">{{ icon("back") }}Mt.SAC Robotics</a>
+    <p class="page__eyebrow">Field snapshot, {{ stats.count }} teams</p>
+    <h1 class="page__title">Skill score insight</h1>
+    <p class="page__deck">How Skills scores were distributed across the field at the VEX-U World Championship 2026, and where {{ stats.our_team }} landed.</p>
+  </header>
+
+  <dl class="stat-grid">
+    <div class="stat"><dt class="stat__label">Median</dt><dd class="stat__value">{{ stats.median }}</dd></div>
+    <div class="stat"><dt class="stat__label">Top 25%</dt><dd class="stat__value">{{ stats.top_quarter }}+</dd></div>
+    <div class="stat"><dt class="stat__label">Top 10%</dt><dd class="stat__value">{{ stats.top_tenth }}+</dd></div>
+    <div class="stat"><dt class="stat__label">Leader</dt><dd class="stat__value">{{ stats.leader }}</dd></div>
+  </dl>
+
+  <div class="stats-layout">
+    <section class="panel" aria-labelledby="distribution-title">
+      <div class="panel__head">
+        <h2 class="panel__title" id="distribution-title">Score distribution</h2>
+        <ul class="legend">
+          <li><span class="legend__bar"></span>Observed teams</li>
+          <li><span class="legend__line"></span>Normal reference</li>
+        </ul>
+      </div>
+      <div class="panel__body">
+        {% set c = stats.chart %}
+        <figure class="chart" data-chart>
+          <svg viewBox="0 0 {{ c.width }} {{ c.height }}" role="img" aria-labelledby="chart-title chart-desc">
+            <title id="chart-title">Histogram of Skills scores for {{ stats.count }} teams</title>
+            <desc id="chart-desc">Scores are grouped in bins of {{ stats.bin_width }} points. Most teams scored between 40 and 100, with a long tail up to {{ stats.leader }}. {{ stats.our_team }} scored {{ stats.our_score }}.</desc>
+            {% for tick in c.y_ticks %}
+            <line class="{{ 'chart__axis' if tick.value == 0 else 'chart__grid' }}" x1="{{ c.left }}" x2="{{ c.right }}" y1="{{ tick.y }}" y2="{{ tick.y }}"/>
+            <text class="chart__tick" x="{{ c.left - 8 }}" y="{{ tick.y + 4 }}" text-anchor="end">{{ tick.value }}</text>
+            {% endfor %}
+            {% for tick in c.x_ticks %}
+            <text class="chart__tick" x="{{ tick.x }}" y="{{ c.base + 18 }}" text-anchor="middle">{{ tick.value }}</text>
+            {% endfor %}
+            <text class="chart__axis-title" x="{{ (c.left + c.right) / 2 }}" y="{{ c.height - 4 }}" text-anchor="middle">Skills score</text>
+            <text class="chart__axis-title" x="{{ c.left - 30 }}" y="{{ c.top - 12 }}">Teams</text>
+            {% for bin in stats.bins %}
+            <g class="chart__group" data-bin data-label="{{ bin.start }} to {{ bin.end - 1 }} points" data-count="{{ bin.count }}" data-x="{{ bin.cx }}" data-y="{{ bin.top }}">
+              {% if bin.path %}<path class="chart__bar" d="{{ bin.path }}"/>{% endif %}
+              <rect class="chart__hit" x="{{ bin.x }}" y="{{ c.top }}" width="{{ bin.w }}" height="{{ c.plot_h }}"><title>{{ bin.start }} to {{ bin.end - 1 }} points: {{ bin.count }} teams</title></rect>
+            </g>
+            {% endfor %}
+            <path class="chart__curve" d="{{ c.curve }}"/>
+            {% for bin in stats.bins if bin.ours %}
+            <line class="chart__callout-line" x1="{{ bin.cx }}" x2="{{ bin.cx }}" y1="{{ bin.top - 4 }}" y2="{{ bin.label_y + 6 }}"/>
+            <text class="chart__callout" x="{{ bin.cx }}" y="{{ bin.label_y }}" text-anchor="middle">{{ stats.our_team }}, {{ stats.our_score }}</text>
+            {% endfor %}
+          </svg>
+          <div class="chart__tooltip" data-chart-tooltip hidden></div>
+        </figure>
+        <p class="chart-note"><strong>Strong right skew.</strong> Mean {{ stats.mean }}, standard deviation {{ stats.deviation }}.</p>
+        <details class="details">
+          <summary>View the distribution as a table</summary>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Score range</th><th scope="col">Teams</th></tr></thead>
+              <tbody>
+                {% for bin in stats.bins %}
+                <tr><th scope="row">{{ bin.start }} to {{ bin.end - 1 }}{% if bin.ours %} (includes {{ stats.our_team }}){% endif %}</th><td>{{ bin.count }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="board-title">
+      <div class="panel__head">
+        <h2 class="panel__title" id="board-title">Leaderboard</h2>
+        <span class="panel__note">{{ stats.count }} teams</span>
+      </div>
+      <ol class="board" id="team-list" data-board data-top="{{ stats.top_count }}" data-total="{{ stats.count }}" tabindex="0" aria-label="Teams ranked by Skills score">
+        {% for team in stats.teams %}
+        <li class="{{ 'is-ours' if team.team == stats.our_team }}{{ ' is-extra' if loop.index > stats.top_count }}">
+          <span class="board__rank">{{ "%02d" | format(loop.index) }}</span>
+          <span class="board__name">{{ team.team }}</span>
+          <span>{{ team.score }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+  </div>
+
+  <p class="credit">{{ robotics.stats.credit }}</p>
+</article>
+{% endblock %}

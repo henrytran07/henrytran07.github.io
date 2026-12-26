@@ -1,0 +1,78 @@
+{% macro icon(name, class="") -%}
+<svg class="icon {{ class }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+  {%- if name in ("github", "linkedin") %} fill="currentColor"{% else %} fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"{% endif %}>
+  {%- if name == "github" -%}
+  <path d="M12 2C6.5 2 2 6.6 2 12.3c0 4.5 2.9 8.3 6.8 9.7.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.2 0-1.1.4-2 1-2.8-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1.1.8-.2 1.7-.3 2.5-.3s1.7.1 2.5.3c1.9-1.4 2.7-1.1 2.7-1.1.5 1.4.2 2.4.1 2.7.6.8 1 1.7 1 2.8 0 4-2.4 4.9-4.6 5.2.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.3 10.3 0 0 0 22 12.3C22 6.6 17.5 2 12 2z"/>
+  {%- elif name == "linkedin" -%}
+  <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
+  {%- elif name == "mail" -%}
+  <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>
+  {%- elif name == "file" -%}
+  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>
+  {%- elif name == "external" -%}
+  <path d="M8 7h9v9"/><path d="M17 7 7 17"/>
+  {%- elif name == "sun" -%}
+  <circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>
+  {%- elif name == "moon" -%}
+  <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/>
+  {%- elif name == "menu" -%}
+  <path d="M4 7h16M4 12h16M4 17h16"/>
+  {%- elif name == "close" -%}
+  <path d="M6 6l12 12M18 6 6 18"/>
+  {%- elif name == "send" -%}
+  <path d="M12 19V5"/><path d="m6 11 6-6 6 6"/>
+  {%- elif name == "chat" -%}
+  <path d="M20 12a7.5 7.5 0 0 1-10.9 6.7L4 20l1.3-4.6A7.5 7.5 0 1 1 20 12z"/>
+  {%- elif name == "globe" -%}
+  <circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/>
+  {%- elif name == "code" -%}
+  <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13"/>
+  {%- elif name == "chart" -%}
+  <path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 20v-6M12 20V9M16 20v-9"/>
+  {%- elif name == "video" -%}
+  <rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10.5 5-3v9l-5-3"/>
+  {%- elif name == "download" -%}
+  <path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/>
+  {%- elif name == "trash" -%}
+  <path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l.8 12.5h9.4L17.5 7"/>
+  {%- elif name == "back" -%}
+  <path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>
+  {%- endif -%}
+</svg>
+{%- endmacro %}
+
+{% macro tags(items) -%}
+<ul class="tag-list" aria-label="Technologies">
+  {% for item in items %}
+  <li>{{ item }}</li>
+  {% endfor %}
+</ul>
+{%- endmacro %}
+
+{% macro authors(names, me) -%}
+{% for name in names %}{% if name == me %}<span class="me">{{ name }}</span>{% else %}{{ name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}
+{%- endmacro %}
+
+{% macro project_card(project, slugify) -%}
+<article class="project" data-project data-categories="{% for category in project.categories %}{{ slugify(category) }}{% if not loop.last %} {% endif %}{% endfor %}">
+  <div class="project__media">
+    <img src="{{ project.image.base }}-960.webp"
+         srcset="{{ project.image.base }}-480.webp 480w, {{ project.image.base }}-960.webp 960w"
+         sizes="(max-width: 40rem) 92vw, (max-width: 70rem) 46vw, 22rem"
+         width="960" height="640" loading="lazy" decoding="async" alt="{{ project.image.alt }}">
+  </div>
+  <div class="project__body">
+    <p class="project__meta"><span>{{ project.categories | join(", ") }}</span><span>{{ project.date }}</span></p>
+    <h3 class="project__name"><a href="{{ project.path }}">{{ project.name }}</a></h3>
+    <p class="project__text">{{ project.description }}</p>
+    {{ tags(project.skills) }}
+    <div class="project__footer">
+      <span class="project__cue" aria-hidden="true">Case study</span>
+      <a class="text-link" href="{{ project.link }}" rel="noopener">{{ icon("github") }}Code<span class="visually-hidden"> for {{ project.name }} on GitHub</span></a>
+      {% if project.demo %}
+      <a class="text-link" href="{{ project.demo }}" rel="noopener">{{ icon("external") }}Live demo<span class="visually-hidden"> of {{ project.name }}</span></a>
+      {% endif %}
+    </div>
+  </div>
+</article>
+{%- endmacro %}

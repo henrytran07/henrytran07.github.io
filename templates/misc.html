@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+
+{% block content %}
+<div class="page wrap">
+  <header class="page__header">
+    <a class="text-link page__back" href="/#about">{{ icon("back") }}About</a>
+    <h1 class="page__title">Misc</h1>
+    <p class="page__deck">{{ misc.intro }}</p>
+  </header>
+
+  <div class="rows">
+    <section class="row" aria-labelledby="misc-interests">
+      <h2 class="row__title" id="misc-interests">Outside of engineering</h2>
+      <ul class="interest-list">
+        {% for interest in misc.interests %}
+        <li>
+          <h3 class="interest-list__name">{{ interest.name }}</h3>
+          {% if interest.photos %}
+          <div class="gallery">
+            {% for photo in interest.photos %}
+            <img src="{{ photo.src }}" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt }}" loading="lazy" decoding="async">
+            {% endfor %}
+          </div>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="misc-notes">
+      <h2 class="row__title" id="misc-notes">Notes</h2>
+      {% if notes %}
+      <ul class="note-list">
+        {% for note in notes %}
+        <li><a href="{{ note.path }}"><strong>{{ note.title }}</strong><span>{{ note.topic }}</span></a></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="empty">No notes yet. Add a Markdown file under misc/ and rebuild.</p>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

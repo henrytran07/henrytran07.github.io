@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Σ4 Guitar | Henry Tran</title>
+    <meta name="description" content="A full-octave electronic guitar built in 48 hours at UCLA HAcK, with a custom circuit and a web app that shows the frequency and note of each play in real time.">
+    <meta name="author" content="Henry Tran">
+    <link rel="canonical" href="https://henrytran07.github.io/projects/sigma-4-guitar/">
+    <meta name="api-base" content="">
+    <meta name="theme-color" content="#16181c">
+    <meta name="color-scheme" content="dark light">
+    <script>
+      (function () {
+        var theme = "dark";
+        try {
+          var saved = localStorage.getItem("theme");
+          if (saved === "light" || saved === "dark") theme = saved;
+        } catch (error) {}
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <link rel="preload" href="/static/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/static/css/site.css?v=402664ba55">
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+
+    <meta property="og:site_name" content="Henry Tran">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Σ4 Guitar | Henry Tran">
+    <meta property="og:description" content="A full-octave electronic guitar built in 48 hours at UCLA HAcK, with a custom circuit and a web app that shows the frequency and note of each play in real time.">
+    <meta property="og:url" content="https://henrytran07.github.io/projects/sigma-4-guitar/">
+    <meta property="og:image" content="https://henrytran07.github.io/static/images/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Henry Tran: Electrical Engineering @ UCLA, Machine Learning &amp; Software Engineering">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Σ4 Guitar | Henry Tran">
+    <meta name="twitter:description" content="A full-octave electronic guitar built in 48 hours at UCLA HAcK, with a custom circuit and a web app that shows the frequency and note of each play in real time.">
+    <meta name="twitter:image" content="https://henrytran07.github.io/static/images/og.jpg">
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav">
+      <nav class="nav__bar" aria-label="Main">
+        <a class="nav__brand" href="/">Henry Tran</a>
+        <ul class="nav__list" id="nav-list">
+          <li>
+            <a class="nav__link" href="/" data-spy="top">Home</a>
+          </li>
+          <li>
+            <a class="nav__link" href="/#about" data-spy="about">About</a>
+          </li>
+          <li>
+            <a class="nav__link" href="/#experience" data-spy="experience">Experience</a>
+          </li>
+          <li>
+            <a class="nav__link" href="/#research" data-spy="research">Research</a>
+          </li>
+          <li>
+            <a class="nav__link" href="/#projects" data-spy="projects" aria-current="page">Projects</a>
+          </li>
+          <li>
+            <a class="nav__link" href="/cv/">CV</a>
+          </li>
+          <li>
+            <a class="nav__link" href="/#contact" data-spy="contact">Contact</a>
+          </li>
+        </ul>
+        <div class="nav__tools">
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+            <svg class="icon theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><svg class="icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+          </button>
+          <button class="icon-button nav__menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="nav-list" aria-label="Menu">
+            <svg class="icon nav__menu-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon nav__menu-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+<article class="page wrap">
+  <header class="page__header">
+    <a class="text-link page__back" href="/#projects"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>Projects</a>
+    <p class="page__eyebrow"><span>Hardware, Software Engineering</span><span>August 2026</span></p>
+    <h1 class="page__title page__title--long">Σ4 Guitar</h1>
+    <p class="page__deck">A full-octave electronic guitar built in 48 hours at UCLA HAcK, with a custom circuit and a web app that shows the frequency and note of each play in real time.</p>
+    <div class="button-row">
+      <a class="button button--primary" href="https://github.com/henrytran07/HAcK_2026_sigma" rel="noopener"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.3c0 4.5 2.9 8.3 6.8 9.7.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.2 0-1.1.4-2 1-2.8-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1.1.8-.2 1.7-.3 2.5-.3s1.7.1 2.5.3c1.9-1.4 2.7-1.1 2.7-1.1.5 1.4.2 2.4.1 2.7.6.8 1 1.7 1 2.8 0 4-2.4 4.9-4.6 5.2.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.3 10.3 0 0 0 22 12.3C22 6.6 17.5 2 12 2z"/></svg>View the code</a>
+    </div>
+  </header>
+
+  <dl class="facts">
+    <div><dt>Team</dt><dd>Henry Tran, Bertrand Wickam, Bao Nguyen, Dominic Agoncillo</dd></div>
+    <div><dt>Built</dt><dd>August 2026</dd></div>
+    <div><dt>Stack</dt><dd>Python, FastAPI, CircuitPython, JavaScript, HTML, CSS</dd></div>
+  </dl>
+
+  <div class="rows" style="margin-top: var(--space-7)">
+    <section class="row" aria-labelledby="project-role">
+      <h2 class="row__title" id="project-role">My role</h2>
+      <p class="prose">I wrote the FastAPI backend and the browser front end, including the live visualizer. Teammates wrote the firmware, designed the circuit, and modeled the body.</p>
+    </section>
+    <section class="row" aria-labelledby="project-problem">
+      <h2 class="row__title" id="project-problem">Problem</h2>
+      <div class="row__body">
+        <div class="prose">
+          <p>Σ4 was our entry for UCLA HAcK 2026, Battle of the Builds: a playable electronic instrument designed and built in 48 hours, with a site that visualizes what it is playing live.</p>
+        </div>
+      </div>
+    </section>
+    <section class="row" aria-labelledby="project-approach">
+      <h2 class="row__title" id="project-approach">Approach</h2>
+      <div class="row__body">
+        <div class="prose">
+          <p>The build has two halves that talk over USB serial. CircuitPython firmware on a Raspberry Pi Pico 2 W (RP2350) generates audio with a synthio engine over I2S and streams its state as newline-delimited JSON.</p>
+          <p>A FastAPI server reads that serial feed and drives a live browser visualizer.</p>
+        </div>
+      </div>
+    </section>
+    <section class="row" aria-labelledby="project-implementation">
+      <h2 class="row__title" id="project-implementation">Implementation</h2>
+      <div class="row__body">
+        <ul class="bullets">
+          <li>A matrix keypad gates the note and cycles through four waveforms: saw, square, sine, and noise. A slide potentiometer sets the pitch continuously from C4 (261.63 Hz) to C5 (523.25 Hz), and a second potentiometer sets the volume.</li>
+          <li>The firmware writes one JSON frame per line at roughly 20 Hz. The server finds the board by USB vendor ID, opens the port at 115200 baud, and reconnects on its own if the board is unplugged mid-set.</li>
+          <li>The visualizer draws a canvas oscilloscope with a note and frequency readout and a volume meter.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="row" aria-labelledby="project-challenges">
+      <h2 class="row__title" id="project-challenges">Challenges</h2>
+      <div class="row__body">
+        <ul class="bullets">
+          <li>A board that hangs still looks connected. Frame fields zero out when no frame has arrived within the last second, so the live page never animates on stale data.</li>
+          <li>The second USB serial endpoint is enabled in boot.py, which only runs at power-up, so the board has to be unplugged and replugged after it changes.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="row" aria-labelledby="project-results">
+      <h2 class="row__title" id="project-results">Results</h2>
+      <div class="row__body">
+        <ul class="bullets">
+          <li>A playable full-octave instrument with four waveforms and a live visualizer, built in 48 hours.</li>
+          <li>Known gaps: only three of the twelve keypad keys are mapped, and seat bookings on the band site are held in memory.</li>
+        </ul>
+        <div class="figure-grid">
+          <figure class="figure figure--light">
+            <img src="/static/images/projects/sigma-4-guitar-full.webp" width="1600" height="1200" alt="The Σ4 team at UCLA HAcK with the blue sigma-shaped electronic guitar" loading="lazy" decoding="async">
+            <figcaption>The team and the finished instrument at UCLA HAcK.</figcaption>
+          </figure>
+          <figure class="figure figure--light">
+            <img src="/static/images/projects/sigma-4-schematic.webp" width="740" height="630" alt="KiCad schematic: a Raspberry Pi Pico wired to an I2S amplifier and speaker, a 3 by 4 matrix keypad, and two potentiometers" loading="lazy" decoding="async">
+            <figcaption>The team&#39;s circuit schematic: Pico, I2S amplifier, matrix keypad, and two potentiometers.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="more" aria-label="Other projects">
+    <a href="/projects/fashion-mnist-classifier/"><span>Machine Learning</span><strong>Fashion-MNIST Clothing Classifier</strong></a>
+    <a href="/projects/chess-game/"><span>Software Engineering</span><strong>Chess Game</strong></a>
+  </nav>
+</article>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <p>&copy; 2026 Henry Tran</p>
+        <ul class="footer__links">
+          <li><a href="/cv/">CV</a></li>
+          <li><a href="/misc/">Misc</a></li>
+          <li><a href="/data/files/Henry_Tran.pdf">Resume (PDF)</a></li>
+          <li><a href="https://github.com/henrytran07" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/henry-tran-8b6025314/" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </footer>
+
+<button class="chat-launcher" type="button" data-chat-open aria-expanded="false" aria-controls="chat-panel">
+  <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 0 1-10.9 6.7L4 20l1.3-4.6A7.5 7.5 0 1 1 20 12z"/></svg>Ask loc ai
+</button>
+
+<section class="chat" id="chat-panel" role="dialog" aria-label="loc ai, Henry's portfolio assistant" hidden>
+  <header class="chat__header">
+    <h2 class="chat__title">loc ai <span>beta</span></h2>
+    <button class="icon-button" type="button" data-chat-clear aria-label="Clear conversation" title="Clear conversation"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l.8 12.5h9.4L17.5 7"/></svg></button>
+    <button class="icon-button" type="button" data-chat-close aria-label="Close chat" title="Close chat"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </header>
+
+  <div class="chat__log" data-chat-log role="log" aria-live="polite" aria-label="Conversation" tabindex="0">
+    <div class="chat__empty" data-chat-empty>
+      <p>Hello there. You can ask me about anything, or tell me about your day :)</p>
+      <p>I answer from what Henry has published about his research, experience, and projects.</p>
+      <div class="chat__suggestions" aria-label="Suggested questions">
+        <button type="button" data-chat-suggestion>What is Henry's research paper about?</button>
+        <button type="button" data-chat-suggestion>What did Henry do on the robotics team?</button>
+        <button type="button" data-chat-suggestion>Which projects has Henry built?</button>
+      </div>
+    </div>
+  </div>
+
+  <form class="chat__form" data-chat-form>
+    <label class="visually-hidden" for="chat-input">Message loc ai</label>
+    <textarea class="chat__input" id="chat-input" data-chat-input rows="1" maxlength="600" placeholder="ask me :)" autocomplete="off" enterkeyhint="send"></textarea>
+    <button class="chat__send" type="submit" data-chat-send aria-label="Send message" disabled><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></button>
+  </form>
+
+  <p class="chat__footer">
+    <span>Rather talk to human Henry? <a href="mailto:henrytran07@ucla.edu">Mail</a> or <a href="https://www.linkedin.com/in/henry-tran-8b6025314/" rel="noopener">LinkedIn</a></span>
+    <span class="chat__count" data-chat-count hidden></span>
+  </p>
+</section>
+    <script src="/static/js/site.js?v=402664ba55" defer></script>
+    <script src="/static/js/chat.js?v=402664ba55" defer></script>
+  </body>
+</html>

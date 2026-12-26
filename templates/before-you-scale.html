@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, authors %}
+
+{% block structured_data %}
+    <script type="application/ld+json">
+      {{ {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "headline": research.title,
+        "name": research.title,
+        "author": research.authors | map("as_person") | list,
+        "datePublished": research.year,
+        "publisher": {"@type": "Organization", "name": research.venue},
+        "url": research.links[0].href,
+        "mainEntityOfPage": site.url ~ page.path
+      } | tojson }}
+    </script>
+{% endblock %}
+
+{% block content %}
+<article class="page wrap">
+  <header class="page__header">
+    <a class="text-link page__back" href="/#research">{{ icon("back") }}Research</a>
+    <p class="page__eyebrow page__eyebrow--status">{{ research.status }}, {{ research.venue }}, {{ research.venue_location }}</p>
+    <h1 class="page__title">{{ research.short_title }}</h1>
+    <p class="page__deck">{{ research.deck }}</p>
+    <p class="page__authors paper__authors">{{ authors(research.authors, research.me) }}</p>
+    <div class="button-row">
+      {% for link in research.links %}
+      <a class="button {{ 'button--primary' if loop.first else 'button--secondary' }}" href="{{ link.href }}" rel="noopener">{{ icon(link.icon) }}{{ link.label }}</a>
+      {% endfor %}
+    </div>
+  </header>
+
+  <div class="rows">
+    <section class="row" aria-labelledby="bys-summary">
+      <h2 class="row__title" id="bys-summary">In brief</h2>
+      <div class="row__body">
+        <p class="prose">{{ research.summary }}</p>
+        <div class="table-scroll">
+          <table>
+            <caption class="visually-hidden">The two supervision conditions compared in the paper</caption>
+            <thead>
+              <tr><th scope="col">Condition</th><th scope="col">What the teacher sees</th><th scope="col">What the 1.5B student sees</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Privileged</th><td>The candidate reasoning trace and a worked solution</td><td>Never the worked solution</td></tr>
+              <tr><th scope="row">Non-privileged</th><td>The same traces, without that reference</td><td>Never the worked solution</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="prose">Both trained verifiers were measured against a majority-vote baseline. The two conditions were statistically indistinguishable, and neither beat the baseline.</p>
+      </div>
+    </section>
+
+    {% for section in research.sections %}
+    <section class="row" aria-labelledby="bys-{{ section.id }}">
+      <h2 class="row__title" id="bys-{{ section.id }}">{{ section.title }}</h2>
+      <div class="prose">
+        {% for paragraph in section.body %}
+        <p>{{ paragraph }}</p>
+        {% endfor %}
+      </div>
+    </section>
+    {% if section.id == "methodology" %}
+    <section class="row" aria-labelledby="bys-contributions">
+      <h2 class="row__title" id="bys-contributions">My contributions</h2>
+      <ul class="bullets">
+        {% for item in research.contributions %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% endfor %}
+  </div>
+</article>
+{% endblock %}

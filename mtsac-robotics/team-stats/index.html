@@ -1,79 +1,696 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="keywords" content="Mt.SAC Robotics, VEX, skills scores" />
-    <meta name="description" content="Skills score distribution across the field | Mt.SAC Robotics" />
-    <meta name="api-base" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Team Stats | Mt.SAC Robotics</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="/static/style/team-stats.css">
+    <meta name="description" content="Skills score distribution across the field at the VEX-U World Championship 2026, with the Mt.SAC Robotics result highlighted.">
+    <meta name="author" content="Henry Tran">
+    <link rel="canonical" href="https://henrytran07.github.io/mtsac-robotics/team-stats/">
+    <meta name="api-base" content="">
+    <meta name="theme-color" content="#16181c">
+    <meta name="color-scheme" content="dark light">
+    <script>
+      (function () {
+        var theme = "dark";
+        try {
+          var saved = localStorage.getItem("theme");
+          if (saved === "light" || saved === "dark") theme = saved;
+        } catch (error) {}
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <link rel="preload" href="/static/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/static/css/site.css?v=402664ba55">
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+
+    <meta property="og:site_name" content="Henry Tran">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Team Stats | Mt.SAC Robotics">
+    <meta property="og:description" content="Skills score distribution across the field at the VEX-U World Championship 2026, with the Mt.SAC Robotics result highlighted.">
+    <meta property="og:url" content="https://henrytran07.github.io/mtsac-robotics/team-stats/">
+    <meta property="og:image" content="https://henrytran07.github.io/static/images/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Henry Tran: Electrical Engineering @ UCLA, Machine Learning &amp; Software Engineering">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Team Stats | Mt.SAC Robotics">
+    <meta name="twitter:description" content="Skills score distribution across the field at the VEX-U World Championship 2026, with the Mt.SAC Robotics result highlighted.">
+    <meta name="twitter:image" content="https://henrytran07.github.io/static/images/og.jpg">
   </head>
 
   <body>
-    <main class="chart">
-      <div class="chart-header">
-        <p class="eyebrow">Field Snapshot</p>
-        <span class="team-count">84 teams</span>
-      </div>
-      <h1>Skill Score Insight</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-      <div class="skill-summary">
-        <div class="span-score">
-          <p class="stat-label">Median</p>
-          <p class="stat-value">92</p>
+    <header class="nav">
+      <nav class="nav__bar" aria-label="Main">
+        <a class="nav__brand" href="/">Henry Tran</a>
+        <ul class="nav__list" id="nav-list">
+          <li>
+            <a class="nav__link" href="/" data-spy="top">Home</a>
+          </li>
+          <li>
+            <a class="nav__link" href="/#about" data-spy="about">About</a>
+          </li>
+          <li>
+            <a class="nav__link" href="/#experience" data-spy="experience" aria-current="page">Experience</a>
+          </li>
+          <li>
+            <a class="nav__link" href="/#research" data-spy="research">Research</a>
+          </li>
+          <li>
+            <a class="nav__link" href="/#projects" data-spy="projects">Projects</a>
+          </li>
+          <li>
+            <a class="nav__link" href="/cv/">CV</a>
+          </li>
+          <li>
+            <a class="nav__link" href="/#contact" data-spy="contact">Contact</a>
+          </li>
+        </ul>
+        <div class="nav__tools">
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+            <svg class="icon theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><svg class="icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+          </button>
+          <button class="icon-button nav__menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="nav-list" aria-label="Menu">
+            <svg class="icon nav__menu-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon nav__menu-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
         </div>
-        <div class="span-score">
-          <p class="stat-label">Top 25%</p>
-          <p class="stat-value">128+</p>
-        </div>
-        <div class="span-score">
-          <p class="stat-label">Top 10%</p>
-          <p class="stat-value">188+</p>
-        </div>
-        <div class="span-score leader">
-          <p class="stat-label">Leader</p>
-          <p class="stat-value">268</p>
-        </div>
-      </div>
+      </nav>
+    </header>
 
-      <div class="labels">
-        <div class="color">
-          <span class="observed-team"></span>
-          <p>observed team</p>
-        </div>
-        <div class="color">
-          <span class="normal-reference"></span>
-          <p>normal reference</p>
-        </div>
-      </div>
+    <main id="main" tabindex="-1">
+<article class="page wrap">
+  <header class="page__header">
+    <a class="text-link page__back" href="/mtsac-robotics/"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>Mt.SAC Robotics</a>
+    <p class="page__eyebrow">Field snapshot, 84 teams</p>
+    <h1 class="page__title">Skill score insight</h1>
+    <p class="page__deck">How Skills scores were distributed across the field at the VEX-U World Championship 2026, and where MTSAC1 landed.</p>
+  </header>
 
-      <img src="/static/images/distribution_graph.png" alt="Distribution graph of team skills scores">
+  <dl class="stat-grid">
+    <div class="stat"><dt class="stat__label">Median</dt><dd class="stat__value">92</dd></div>
+    <div class="stat"><dt class="stat__label">Top 25%</dt><dd class="stat__value">128+</dd></div>
+    <div class="stat"><dt class="stat__label">Top 10%</dt><dd class="stat__value">188+</dd></div>
+    <div class="stat"><dt class="stat__label">Leader</dt><dd class="stat__value">268</dd></div>
+  </dl>
 
-      <div class="graph-explanation">
-        <p>
-          <span class="bold">strong right skew</span>
-          mean 103 &middot; sd 57.1
-        </p>
+  <div class="stats-layout">
+    <section class="panel" aria-labelledby="distribution-title">
+      <div class="panel__head">
+        <h2 class="panel__title" id="distribution-title">Score distribution</h2>
+        <ul class="legend">
+          <li><span class="legend__bar"></span>Observed teams</li>
+          <li><span class="legend__line"></span>Normal reference</li>
+        </ul>
       </div>
+      <div class="panel__body">
+        <figure class="chart" data-chart>
+          <svg viewBox="0 0 720 320" role="img" aria-labelledby="chart-title chart-desc">
+            <title id="chart-title">Histogram of Skills scores for 84 teams</title>
+            <desc id="chart-desc">Scores are grouped in bins of 20 points. Most teams scored between 40 and 100, with a long tail up to 268. MTSAC1 scored 171.</desc>
+            <line class="chart__axis" x1="40" x2="708" y1="276.0" y2="276.0"/>
+            <text class="chart__tick" x="32" y="280.0" text-anchor="end">0</text>
+            <line class="chart__grid" x1="40" x2="708" y1="226.4" y2="226.4"/>
+            <text class="chart__tick" x="32" y="230.4" text-anchor="end">4</text>
+            <line class="chart__grid" x1="40" x2="708" y1="176.8" y2="176.8"/>
+            <text class="chart__tick" x="32" y="180.8" text-anchor="end">8</text>
+            <line class="chart__grid" x1="40" x2="708" y1="127.2" y2="127.2"/>
+            <text class="chart__tick" x="32" y="131.2" text-anchor="end">12</text>
+            <line class="chart__grid" x1="40" x2="708" y1="77.6" y2="77.6"/>
+            <text class="chart__tick" x="32" y="81.6" text-anchor="end">16</text>
+            <line class="chart__grid" x1="40" x2="708" y1="28.0" y2="28.0"/>
+            <text class="chart__tick" x="32" y="32.0" text-anchor="end">20</text>
+            <text class="chart__tick" x="40.0" y="294" text-anchor="middle">0</text>
+            <text class="chart__tick" x="135.4" y="294" text-anchor="middle">40</text>
+            <text class="chart__tick" x="230.9" y="294" text-anchor="middle">80</text>
+            <text class="chart__tick" x="326.3" y="294" text-anchor="middle">120</text>
+            <text class="chart__tick" x="421.7" y="294" text-anchor="middle">160</text>
+            <text class="chart__tick" x="517.1" y="294" text-anchor="middle">200</text>
+            <text class="chart__tick" x="612.6" y="294" text-anchor="middle">240</text>
+            <text class="chart__tick" x="708.0" y="294" text-anchor="middle">280</text>
+            <text class="chart__axis-title" x="374.0" y="316" text-anchor="middle">Skills score</text>
+            <text class="chart__axis-title" x="10" y="16">Teams</text>
+            <g class="chart__group" data-bin data-label="0 to 19 points" data-count="3" data-x="63.9" data-y="238.8">
+<path class="chart__bar" d="M41.0,276.0 V242.8 Q41.0,238.8 45.0,238.8 H82.7 Q86.7,238.8 86.7,242.8 V276.0 Z"/>              <rect class="chart__hit" x="40.0" y="28" width="47.7" height="248"><title>0 to 19 points: 3 teams</title></rect>
+            </g>
+            <g class="chart__group" data-bin data-label="20 to 39 points" data-count="4" data-x="111.6" data-y="226.4">
+<path class="chart__bar" d="M88.7,276.0 V230.4 Q88.7,226.4 92.7,226.4 H130.4 Q134.4,226.4 134.4,230.4 V276.0 Z"/>              <rect class="chart__hit" x="87.7" y="28" width="47.7" height="248"><title>20 to 39 points: 4 teams</title></rect>
+            </g>
+            <g class="chart__group" data-bin data-label="40 to 59 points" data-count="13" data-x="159.3" data-y="114.8">
+<path class="chart__bar" d="M136.4,276.0 V118.8 Q136.4,114.8 140.4,114.8 H178.1 Q182.1,114.8 182.1,118.8 V276.0 Z"/>              <rect class="chart__hit" x="135.4" y="28" width="47.7" height="248"><title>40 to 59 points: 13 teams</title></rect>
+            </g>
+            <g class="chart__group" data-bin data-label="60 to 79 points" data-count="17" data-x="207.0" data-y="65.2">
+<path class="chart__bar" d="M184.1,276.0 V69.2 Q184.1,65.2 188.1,65.2 H225.9 Q229.9,65.2 229.9,69.2 V276.0 Z"/>              <rect class="chart__hit" x="183.1" y="28" width="47.7" height="248"><title>60 to 79 points: 17 teams</title></rect>
+            </g>
+            <g class="chart__group" data-bin data-label="80 to 99 points" data-count="13" data-x="254.7" data-y="114.8">
+<path class="chart__bar" d="M231.9,276.0 V118.8 Q231.9,114.8 235.9,114.8 H273.6 Q277.6,114.8 277.6,118.8 V276.0 Z"/>              <rect class="chart__hit" x="230.9" y="28" width="47.7" height="248"><title>80 to 99 points: 13 teams</title></rect>
+            </g>
+            <g class="chart__group" data-bin data-label="100 to 119 points" data-count="8" data-x="302.4" data-y="176.8">
+<path class="chart__bar" d="M279.6,276.0 V180.8 Q279.6,176.8 283.6,176.8 H321.3 Q325.3,176.8 325.3,180.8 V276.0 Z"/>              <rect class="chart__hit" x="278.6" y="28" width="47.7" height="248"><title>100 to 119 points: 8 teams</title></rect>
+            </g>
+            <g class="chart__group" data-bin data-label="120 to 139 points" data-count="9" data-x="350.1" data-y="164.4">
+<path class="chart__bar" d="M327.3,276.0 V168.4 Q327.3,164.4 331.3,164.4 H369.0 Q373.0,164.4 373.0,168.4 V276.0 Z"/>              <rect class="chart__hit" x="326.3" y="28" width="47.7" height="248"><title>120 to 139 points: 9 teams</title></rect>
+            </g>
+            <g class="chart__group" data-bin data-label="140 to 159 points" data-count="3" data-x="397.9" data-y="238.8">
+<path class="chart__bar" d="M375.0,276.0 V242.8 Q375.0,238.8 379.0,238.8 H416.7 Q420.7,238.8 420.7,242.8 V276.0 Z"/>              <rect class="chart__hit" x="374.0" y="28" width="47.7" height="248"><title>140 to 159 points: 3 teams</title></rect>
+            </g>
+            <g class="chart__group" data-bin data-label="160 to 179 points" data-count="4" data-x="445.6" data-y="226.4">
+<path class="chart__bar" d="M422.7,276.0 V230.4 Q422.7,226.4 426.7,226.4 H464.4 Q468.4,226.4 468.4,230.4 V276.0 Z"/>              <rect class="chart__hit" x="421.7" y="28" width="47.7" height="248"><title>160 to 179 points: 4 teams</title></rect>
+            </g>
+            <g class="chart__group" data-bin data-label="180 to 199 points" data-count="4" data-x="493.3" data-y="226.4">
+<path class="chart__bar" d="M470.4,276.0 V230.4 Q470.4,226.4 474.4,226.4 H512.1 Q516.1,226.4 516.1,230.4 V276.0 Z"/>              <rect class="chart__hit" x="469.4" y="28" width="47.7" height="248"><title>180 to 199 points: 4 teams</title></rect>
+            </g>
+            <g class="chart__group" data-bin data-label="200 to 219 points" data-count="2" data-x="541.0" data-y="251.2">
+<path class="chart__bar" d="M518.1,276.0 V255.2 Q518.1,251.2 522.1,251.2 H559.9 Q563.9,251.2 563.9,255.2 V276.0 Z"/>              <rect class="chart__hit" x="517.1" y="28" width="47.7" height="248"><title>200 to 219 points: 2 teams</title></rect>
+            </g>
+            <g class="chart__group" data-bin data-label="220 to 239 points" data-count="2" data-x="588.7" data-y="251.2">
+<path class="chart__bar" d="M565.9,276.0 V255.2 Q565.9,251.2 569.9,251.2 H607.6 Q611.6,251.2 611.6,255.2 V276.0 Z"/>              <rect class="chart__hit" x="564.9" y="28" width="47.7" height="248"><title>220 to 239 points: 2 teams</title></rect>
+            </g>
+            <g class="chart__group" data-bin data-label="240 to 259 points" data-count="0" data-x="636.4" data-y="276.0">
+              <rect class="chart__hit" x="612.6" y="28" width="47.7" height="248"><title>240 to 259 points: 0 teams</title></rect>
+            </g>
+            <g class="chart__group" data-bin data-label="260 to 279 points" data-count="2" data-x="684.1" data-y="251.2">
+<path class="chart__bar" d="M661.3,276.0 V255.2 Q661.3,251.2 665.3,251.2 H703.0 Q707.0,251.2 707.0,255.2 V276.0 Z"/>              <rect class="chart__hit" x="660.3" y="28" width="47.7" height="248"><title>260 to 279 points: 2 teams</title></rect>
+            </g>
+            <path class="chart__curve" d="M40.0,247.2 L49.5,243.4 L59.1,239.3 L68.6,234.9 L78.2,230.1 L87.7,225.1 L97.3,219.8 L106.8,214.3 L116.3,208.5 L125.9,202.6 L135.4,196.5 L145.0,190.3 L154.5,184.2 L164.1,178.0 L173.6,172.0 L183.1,166.1 L192.7,160.5 L202.2,155.1 L211.8,150.2 L221.3,145.7 L230.9,141.6 L240.4,138.2 L249.9,135.3 L259.5,133.1 L269.0,131.5 L278.6,130.7 L288.1,130.5 L297.7,131.1 L307.2,132.4 L316.7,134.3 L326.3,136.9 L335.8,140.2 L345.4,144.0 L354.9,148.3 L364.5,153.1 L374.0,158.3 L383.5,163.8 L393.1,169.6 L402.6,175.6 L412.2,181.7 L421.7,187.9 L431.3,194.0 L440.8,200.2 L450.3,206.2 L459.9,212.0 L469.4,217.6 L479.0,223.0 L488.5,228.2 L498.1,233.0 L507.6,237.6 L517.1,241.8 L526.7,245.7 L536.2,249.3 L545.8,252.6 L555.3,255.6 L564.9,258.3 L574.4,260.7 L583.9,262.8 L593.5,264.7 L603.0,266.4 L612.6,267.9 L622.1,269.2 L631.7,270.3 L641.2,271.2 L650.7,272.0 L660.3,272.7 L669.8,273.3 L679.4,273.8 L688.9,274.2 L698.5,274.5 L708.0,274.8"/>
+            <line class="chart__callout-line" x1="445.6" x2="445.6" y1="222.4" y2="175.2"/>
+            <text class="chart__callout" x="445.6" y="169.2" text-anchor="middle">MTSAC1, 171</text>
+          </svg>
+          <div class="chart__tooltip" data-chart-tooltip hidden></div>
+        </figure>
+        <p class="chart-note"><strong>Strong right skew.</strong> Mean 103, standard deviation 57.1.</p>
+        <details class="details">
+          <summary>View the distribution as a table</summary>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Score range</th><th scope="col">Teams</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0 to 19</th><td>3</td></tr>
+                <tr><th scope="row">20 to 39</th><td>4</td></tr>
+                <tr><th scope="row">40 to 59</th><td>13</td></tr>
+                <tr><th scope="row">60 to 79</th><td>17</td></tr>
+                <tr><th scope="row">80 to 99</th><td>13</td></tr>
+                <tr><th scope="row">100 to 119</th><td>8</td></tr>
+                <tr><th scope="row">120 to 139</th><td>9</td></tr>
+                <tr><th scope="row">140 to 159</th><td>3</td></tr>
+                <tr><th scope="row">160 to 179 (includes MTSAC1)</th><td>4</td></tr>
+                <tr><th scope="row">180 to 199</th><td>4</td></tr>
+                <tr><th scope="row">200 to 219</th><td>2</td></tr>
+                <tr><th scope="row">220 to 239</th><td>2</td></tr>
+                <tr><th scope="row">240 to 259</th><td>0</td></tr>
+                <tr><th scope="row">260 to 279</th><td>2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="board-title">
+      <div class="panel__head">
+        <h2 class="panel__title" id="board-title">Leaderboard</h2>
+        <span class="panel__note">84 teams</span>
+      </div>
+      <ol class="board" id="team-list" data-board data-top="15" data-total="84" tabindex="0" aria-label="Teams ranked by Skills score">
+        <li class="">
+          <span class="board__rank">01</span>
+          <span class="board__name">SJTU1</span>
+          <span>268</span>
+        </li>
+        <li class="">
+          <span class="board__rank">02</span>
+          <span class="board__name">TNTN</span>
+          <span>262</span>
+        </li>
+        <li class="">
+          <span class="board__rank">03</span>
+          <span class="board__name">SYSTM</span>
+          <span>232</span>
+        </li>
+        <li class="">
+          <span class="board__rank">04</span>
+          <span class="board__name">UCF</span>
+          <span>227</span>
+        </li>
+        <li class="">
+          <span class="board__rank">05</span>
+          <span class="board__name">CQU1</span>
+          <span>218</span>
+        </li>
+        <li class="">
+          <span class="board__rank">06</span>
+          <span class="board__name">BLRS2</span>
+          <span>208</span>
+        </li>
+        <li class="">
+          <span class="board__rank">07</span>
+          <span class="board__name">UPSP1</span>
+          <span>195</span>
+        </li>
+        <li class="">
+          <span class="board__rank">08</span>
+          <span class="board__name">ATUM</span>
+          <span>189</span>
+        </li>
+        <li class="">
+          <span class="board__rank">09</span>
+          <span class="board__name">CPSLO</span>
+          <span>188</span>
+        </li>
+        <li class="">
+          <span class="board__rank">10</span>
+          <span class="board__name">PLATT1</span>
+          <span>187</span>
+        </li>
+        <li class="">
+          <span class="board__rank">11</span>
+          <span class="board__name">JHAWK</span>
+          <span>179</span>
+        </li>
+        <li class="">
+          <span class="board__rank">12</span>
+          <span class="board__name">JACKS</span>
+          <span>177</span>
+        </li>
+        <li class="is-ours">
+          <span class="board__rank">13</span>
+          <span class="board__name">MTSAC1</span>
+          <span>171</span>
+        </li>
+        <li class="">
+          <span class="board__rank">14</span>
+          <span class="board__name">DKFNX</span>
+          <span>168</span>
+        </li>
+        <li class="">
+          <span class="board__rank">15</span>
+          <span class="board__name">INTRT</span>
+          <span>157</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">16</span>
+          <span class="board__name">EZ</span>
+          <span>157</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">17</span>
+          <span class="board__name">AUBIE1</span>
+          <span>145</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">18</span>
+          <span class="board__name">CUMAE</span>
+          <span>136</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">19</span>
+          <span class="board__name">KUDOS</span>
+          <span>134</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">20</span>
+          <span class="board__name">GATR1</span>
+          <span>133</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">21</span>
+          <span class="board__name">ZIPS</span>
+          <span>130</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">22</span>
+          <span class="board__name">CBU1</span>
+          <span>127</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">23</span>
+          <span class="board__name">DEVIL5</span>
+          <span>127</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">24</span>
+          <span class="board__name">BLRS</span>
+          <span>126</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">25</span>
+          <span class="board__name">SJTU2</span>
+          <span>123</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">26</span>
+          <span class="board__name">CSUNR</span>
+          <span>121</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">27</span>
+          <span class="board__name">QUEEN</span>
+          <span>119</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">28</span>
+          <span class="board__name">AUBIE2</span>
+          <span>116</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">29</span>
+          <span class="board__name">WPI</span>
+          <span>114</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">30</span>
+          <span class="board__name">SKERS</span>
+          <span>114</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">31</span>
+          <span class="board__name">SWARM</span>
+          <span>107</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">32</span>
+          <span class="board__name">HUST2</span>
+          <span>106</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">33</span>
+          <span class="board__name">GATR2</span>
+          <span>106</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">34</span>
+          <span class="board__name">TMAT1</span>
+          <span>102</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">35</span>
+          <span class="board__name">HAIL</span>
+          <span>99</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">36</span>
+          <span class="board__name">IQ1</span>
+          <span>97</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">37</span>
+          <span class="board__name">VCAT</span>
+          <span>96</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">38</span>
+          <span class="board__name">GSI</span>
+          <span>96</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">39</span>
+          <span class="board__name">VCENT</span>
+          <span>96</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">40</span>
+          <span class="board__name">NJIT</span>
+          <span>95</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">41</span>
+          <span class="board__name">QCU1</span>
+          <span>95</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">42</span>
+          <span class="board__name">ORDGR</span>
+          <span>94</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">43</span>
+          <span class="board__name">FOUR4</span>
+          <span>90</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">44</span>
+          <span class="board__name">BUXU</span>
+          <span>89</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">45</span>
+          <span class="board__name">CSM</span>
+          <span>87</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">46</span>
+          <span class="board__name">HSKY</span>
+          <span>85</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">47</span>
+          <span class="board__name">OOPS</span>
+          <span>82</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">48</span>
+          <span class="board__name">TECHI</span>
+          <span>78</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">49</span>
+          <span class="board__name">RVRSE</span>
+          <span>78</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">50</span>
+          <span class="board__name">QCU2</span>
+          <span>78</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">51</span>
+          <span class="board__name">UACH1</span>
+          <span>77</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">52</span>
+          <span class="board__name">RCXD1</span>
+          <span>77</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">53</span>
+          <span class="board__name">CSN1</span>
+          <span>74</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">54</span>
+          <span class="board__name">ITESA1</span>
+          <span>72</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">55</span>
+          <span class="board__name">HITSZ1</span>
+          <span>71</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">56</span>
+          <span class="board__name">ETAMU</span>
+          <span>70</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">57</span>
+          <span class="board__name">MINES</span>
+          <span>69</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">58</span>
+          <span class="board__name">WVUTE1</span>
+          <span>69</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">59</span>
+          <span class="board__name">LORIS1</span>
+          <span>68</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">60</span>
+          <span class="board__name">SHU</span>
+          <span>68</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">61</span>
+          <span class="board__name">TMAT3</span>
+          <span>68</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">62</span>
+          <span class="board__name">UPFIM1</span>
+          <span>67</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">63</span>
+          <span class="board__name">UTVMZ1</span>
+          <span>63</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">64</span>
+          <span class="board__name">OBR</span>
+          <span>63</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">65</span>
+          <span class="board__name">ITMOR1</span>
+          <span>58</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">66</span>
+          <span class="board__name">TECHI3</span>
+          <span>58</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">67</span>
+          <span class="board__name">ITESM1</span>
+          <span>58</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">68</span>
+          <span class="board__name">UPRM</span>
+          <span>56</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">69</span>
+          <span class="board__name">LOUIE</span>
+          <span>55</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">70</span>
+          <span class="board__name">UPT5</span>
+          <span>55</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">71</span>
+          <span class="board__name">CSTU</span>
+          <span>54</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">72</span>
+          <span class="board__name">POLI</span>
+          <span>53</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">73</span>
+          <span class="board__name">PYRO</span>
+          <span>53</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">74</span>
+          <span class="board__name">WHOOP</span>
+          <span>52</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">75</span>
+          <span class="board__name">UPPAC2</span>
+          <span>52</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">76</span>
+          <span class="board__name">KBS3</span>
+          <span>49</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">77</span>
+          <span class="board__name">EZPZ</span>
+          <span>45</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">78</span>
+          <span class="board__name">UAT1</span>
+          <span>36</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">79</span>
+          <span class="board__name">UTSH1</span>
+          <span>31</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">80</span>
+          <span class="board__name">SCA</span>
+          <span>30</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">81</span>
+          <span class="board__name">ARC</span>
+          <span>25</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">82</span>
+          <span class="board__name">WVUR1</span>
+          <span>15</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">83</span>
+          <span class="board__name">UMN</span>
+          <span>14</span>
+        </li>
+        <li class=" is-extra">
+          <span class="board__rank">84</span>
+          <span class="board__name">AURA</span>
+          <span>6</span>
+        </li>
+      </ol>
+    </section>
+  </div>
+
+  <p class="credit">inspired by robotstatistics</p>
+</article>
     </main>
 
-    <aside class="ranking">
-      <div class="ranking-header">
-        <p class="eyebrow">Leaderboard</p>
-        <span class="team-count" id="ranking-count">84 teams</span>
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <p>&copy; 2026 Henry Tran</p>
+        <ul class="footer__links">
+          <li><a href="/cv/">CV</a></li>
+          <li><a href="/misc/">Misc</a></li>
+          <li><a href="/data/files/Henry_Tran.pdf">Resume (PDF)</a></li>
+          <li><a href="https://github.com/henrytran07" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/henry-tran-8b6025314/" rel="noopener">LinkedIn</a></li>
+        </ul>
       </div>
-
-      <ol class="team-list" id="team-list"></ol>
-    </aside>
-    <footer>
-      <p>inspired by robotstatistics</p>
     </footer>
-  
+
+<button class="chat-launcher" type="button" data-chat-open aria-expanded="false" aria-controls="chat-panel">
+  <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 0 1-10.9 6.7L4 20l1.3-4.6A7.5 7.5 0 1 1 20 12z"/></svg>Ask loc ai
+</button>
+
+<section class="chat" id="chat-panel" role="dialog" aria-label="loc ai, Henry's portfolio assistant" hidden>
+  <header class="chat__header">
+    <h2 class="chat__title">loc ai <span>beta</span></h2>
+    <button class="icon-button" type="button" data-chat-clear aria-label="Clear conversation" title="Clear conversation"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l.8 12.5h9.4L17.5 7"/></svg></button>
+    <button class="icon-button" type="button" data-chat-close aria-label="Close chat" title="Close chat"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </header>
+
+  <div class="chat__log" data-chat-log role="log" aria-live="polite" aria-label="Conversation" tabindex="0">
+    <div class="chat__empty" data-chat-empty>
+      <p>Hello there. You can ask me about anything, or tell me about your day :)</p>
+      <p>I answer from what Henry has published about his research, experience, and projects.</p>
+      <div class="chat__suggestions" aria-label="Suggested questions">
+        <button type="button" data-chat-suggestion>What is Henry's research paper about?</button>
+        <button type="button" data-chat-suggestion>What did Henry do on the robotics team?</button>
+        <button type="button" data-chat-suggestion>Which projects has Henry built?</button>
+      </div>
+    </div>
+  </div>
+
+  <form class="chat__form" data-chat-form>
+    <label class="visually-hidden" for="chat-input">Message loc ai</label>
+    <textarea class="chat__input" id="chat-input" data-chat-input rows="1" maxlength="600" placeholder="ask me :)" autocomplete="off" enterkeyhint="send"></textarea>
+    <button class="chat__send" type="submit" data-chat-send aria-label="Send message" disabled><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></button>
+  </form>
+
+  <p class="chat__footer">
+    <span>Rather talk to human Henry? <a href="mailto:henrytran07@ucla.edu">Mail</a> or <a href="https://www.linkedin.com/in/henry-tran-8b6025314/" rel="noopener">LinkedIn</a></span>
+    <span class="chat__count" data-chat-count hidden></span>
+  </p>
+</section>
+    <script src="/static/js/site.js?v=402664ba55" defer></script>
+    <script src="/static/js/chat.js?v=402664ba55" defer></script>
   </body>
-  <script src="/scripts/team-stats.js" defer></script>
 </html>

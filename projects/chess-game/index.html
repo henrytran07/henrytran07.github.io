@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chess Game | Henry Tran</title>
+    <meta name="description" content="A fully playable chess game implementing legal moves, checkmate detection, the 50-move rule, and in-game warnings for invalid actions.">
+    <meta name="author" content="Henry Tran">
+    <link rel="canonical" href="https://henrytran07.github.io/projects/chess-game/">
+    <meta name="api-base" content="">
+    <meta name="theme-color" content="#16181c">
+    <meta name="color-scheme" content="dark light">
+    <script>
+      (function () {
+        var theme = "dark";
+        try {
+          var saved = localStorage.getItem("theme");
+          if (saved === "light" || saved === "dark") theme = saved;
+        } catch (error) {}
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <link rel="preload" href="/static/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/static/css/site.css?v=402664ba55">
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+
+    <meta property="og:site_name" content="Henry Tran">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Chess Game | Henry Tran">
+    <meta property="og:description" content="A fully playable chess game implementing legal moves, checkmate detection, the 50-move rule, and in-game warnings for invalid actions.">
+    <meta property="og:url" content="https://henrytran07.github.io/projects/chess-game/">
+    <meta property="og:image" content="https://henrytran07.github.io/static/images/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Henry Tran: Electrical Engineering @ UCLA, Machine Learning &amp; Software Engineering">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Chess Game | Henry Tran">
+    <meta name="twitter:description" content="A fully playable chess game implementing legal moves, checkmate detection, the 50-move rule, and in-game warnings for invalid actions.">
+    <meta name="twitter:image" content="https://henrytran07.github.io/static/images/og.jpg">
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav">
+      <nav class="nav__bar" aria-label="Main">
+        <a class="nav__brand" href="/">Henry Tran</a>
+        <ul class="nav__list" id="nav-list">
+          <li>
+            <a class="nav__link" href="/" data-spy="top">Home</a>
+          </li>
+          <li>
+            <a class="nav__link" href="/#about" data-spy="about">About</a>
+          </li>
+          <li>
+            <a class="nav__link" href="/#experience" data-spy="experience">Experience</a>
+          </li>
+          <li>
+            <a class="nav__link" href="/#research" data-spy="research">Research</a>
+          </li>
+          <li>
+            <a class="nav__link" href="/#projects" data-spy="projects" aria-current="page">Projects</a>
+          </li>
+          <li>
+            <a class="nav__link" href="/cv/">CV</a>
+          </li>
+          <li>
+            <a class="nav__link" href="/#contact" data-spy="contact">Contact</a>
+          </li>
+        </ul>
+        <div class="nav__tools">
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+            <svg class="icon theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><svg class="icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+          </button>
+          <button class="icon-button nav__menu-button" type="button" data-menu-button aria-expanded="false" aria-controls="nav-list" aria-label="Menu">
+            <svg class="icon nav__menu-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon nav__menu-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+<article class="page wrap">
+  <header class="page__header">
+    <a class="text-link page__back" href="/#projects"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>Projects</a>
+    <p class="page__eyebrow"><span>Software Engineering</span><span>Summer 2025</span></p>
+    <h1 class="page__title page__title--long">Chess Game</h1>
+    <p class="page__deck">A fully playable chess game implementing legal moves, checkmate detection, the 50-move rule, and in-game warnings for invalid actions.</p>
+    <div class="button-row">
+      <a class="button button--primary" href="https://github.com/henrytran07/ChessGame" rel="noopener"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.3c0 4.5 2.9 8.3 6.8 9.7.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.2 0-1.1.4-2 1-2.8-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1.1.8-.2 1.7-.3 2.5-.3s1.7.1 2.5.3c1.9-1.4 2.7-1.1 2.7-1.1.5 1.4.2 2.4.1 2.7.6.8 1 1.7 1 2.8 0 4-2.4 4.9-4.6 5.2.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.3 10.3 0 0 0 22 12.3C22 6.6 17.5 2 12 2z"/></svg>View the code</a>
+    </div>
+  </header>
+
+  <dl class="facts">
+    <div><dt>Team</dt><dd>Henry Tran</dd></div>
+    <div><dt>Built</dt><dd>Summer 2025</dd></div>
+    <div><dt>Stack</dt><dd>C++, Object-oriented design, Data structures and algorithms</dd></div>
+  </dl>
+
+  <div class="rows" style="margin-top: var(--space-7)">
+    <section class="row" aria-labelledby="project-problem">
+      <h2 class="row__title" id="project-problem">Problem</h2>
+      <div class="row__body">
+        <div class="prose">
+          <p>Build a complete, playable chess game in the terminal that enforces the rules itself, so two players can only make legal moves and the game knows when it is over.</p>
+        </div>
+      </div>
+    </section>
+    <section class="row" aria-labelledby="project-approach">
+      <h2 class="row__title" id="project-approach">Approach</h2>
+      <div class="row__body">
+        <div class="prose">
+          <p>I designed an object-oriented engine from scratch: an abstract base class for the board and pieces, with polymorphic piece subclasses that each encapsulate their own legal-move logic.</p>
+        </div>
+      </div>
+    </section>
+    <section class="row" aria-labelledby="project-implementation">
+      <h2 class="row__title" id="project-implementation">Implementation</h2>
+      <div class="row__body">
+        <ul class="bullets">
+          <li>Board state is modeled with std::set and std::map, plus a custom position hash for efficient updates.</li>
+          <li>Full rules enforcement: check and checkmate detection, pawn promotion to a queen, rook, bishop, or knight, stalemate, insufficient material, and the 50-move rule.</li>
+          <li>The board prints as a text grid with labeled pieces, and invalid actions produce an in-game warning. The project builds with a Makefile and needs C++17 or later.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="row" aria-labelledby="project-challenges">
+      <h2 class="row__title" id="project-challenges">Challenges</h2>
+      <div class="row__body">
+        <ul class="bullets">
+          <li>Checkmate and stalemate cannot be decided from one piece in isolation; the engine has to consider every legal move available to the side to move.</li>
+          <li>Draw rules need state beyond the current board, such as the move counter behind the 50-move rule.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="row" aria-labelledby="project-results">
+      <h2 class="row__title" id="project-results">Results</h2>
+      <div class="row__body">
+        <div class="prose">
+          <p>A two-player chess game that runs in the terminal with full rules enforcement.</p>
+        </div>
+        <div class="figure-grid">
+          <figure class="figure figure--light">
+            <img src="/static/images/projects/chess-game-board.webp" width="1520" height="532" alt="Terminal screenshot of the chess board at the starting position with pieces labeled R1, Kn1, B1, Q1, K1 and pawns P1 to P16" loading="lazy" decoding="async">
+            <figcaption>The board as it prints in the terminal.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="more" aria-label="Other projects">
+    <a href="/projects/fashion-mnist-classifier/"><span>Machine Learning</span><strong>Fashion-MNIST Clothing Classifier</strong></a>
+    <a href="/projects/sigma-4-guitar/"><span>Hardware, Software Engineering</span><strong>Σ4 Guitar</strong></a>
+  </nav>
+</article>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <p>&copy; 2026 Henry Tran</p>
+        <ul class="footer__links">
+          <li><a href="/cv/">CV</a></li>
+          <li><a href="/misc/">Misc</a></li>
+          <li><a href="/data/files/Henry_Tran.pdf">Resume (PDF)</a></li>
+          <li><a href="https://github.com/henrytran07" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/henry-tran-8b6025314/" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </footer>
+
+<button class="chat-launcher" type="button" data-chat-open aria-expanded="false" aria-controls="chat-panel">
+  <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 0 1-10.9 6.7L4 20l1.3-4.6A7.5 7.5 0 1 1 20 12z"/></svg>Ask loc ai
+</button>
+
+<section class="chat" id="chat-panel" role="dialog" aria-label="loc ai, Henry's portfolio assistant" hidden>
+  <header class="chat__header">
+    <h2 class="chat__title">loc ai <span>beta</span></h2>
+    <button class="icon-button" type="button" data-chat-clear aria-label="Clear conversation" title="Clear conversation"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l.8 12.5h9.4L17.5 7"/></svg></button>
+    <button class="icon-button" type="button" data-chat-close aria-label="Close chat" title="Close chat"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </header>
+
+  <div class="chat__log" data-chat-log role="log" aria-live="polite" aria-label="Conversation" tabindex="0">
+    <div class="chat__empty" data-chat-empty>
+      <p>Hello there. You can ask me about anything, or tell me about your day :)</p>
+      <p>I answer from what Henry has published about his research, experience, and projects.</p>
+      <div class="chat__suggestions" aria-label="Suggested questions">
+        <button type="button" data-chat-suggestion>What is Henry's research paper about?</button>
+        <button type="button" data-chat-suggestion>What did Henry do on the robotics team?</button>
+        <button type="button" data-chat-suggestion>Which projects has Henry built?</button>
+      </div>
+    </div>
+  </div>
+
+  <form class="chat__form" data-chat-form>
+    <label class="visually-hidden" for="chat-input">Message loc ai</label>
+    <textarea class="chat__input" id="chat-input" data-chat-input rows="1" maxlength="600" placeholder="ask me :)" autocomplete="off" enterkeyhint="send"></textarea>
+    <button class="chat__send" type="submit" data-chat-send aria-label="Send message" disabled><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></button>
+  </form>
+
+  <p class="chat__footer">
+    <span>Rather talk to human Henry? <a href="mailto:henrytran07@ucla.edu">Mail</a> or <a href="https://www.linkedin.com/in/henry-tran-8b6025314/" rel="noopener">LinkedIn</a></span>
+    <span class="chat__count" data-chat-count hidden></span>
+  </p>
+</section>
+    <script src="/static/js/site.js?v=402664ba55" defer></script>
+    <script src="/static/js/chat.js?v=402664ba55" defer></script>
+  </body>
+</html>

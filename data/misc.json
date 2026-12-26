@@ -1,0 +1,17 @@
+{
+  "intro": "I enjoy working out, exploring matcha spots and traveling.",
+  "interests": [
+    {
+      "name": "Fitness",
+      "photos": []
+    },
+    {
+      "name": "Matcha",
+      "photos": []
+    },
+    {
+      "name": "Travel",
+      "photos": []
+    }
+  ]
+}

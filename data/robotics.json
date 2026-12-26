@@ -1,0 +1,25 @@
+{
+  "venue": "VEX-U World 2026",
+  "team_name": "Mt.SAC Robotics Team",
+  "members": ["Professor Gardner", "Santiago Garcia", "Diego Valdez", "Henry Tran", "Alejandro Padilla", "Junwei Lin", "Ivan Tran", "Ethan Lahip", "Mt.SAC Robotics Team Members"],
+  "me": "Henry Tran",
+  "about": "Mt.SAC Robotics is an internationally competing collegiate robotics team dedicated to providing students with hands-on engineering experience.",
+  "links": [
+    {"label": "Team website", "icon": "globe", "href": "https://henrytran07.github.io/mtsac_tutorial/"},
+    {"label": "Code documentation", "icon": "code", "href": "https://henrytran07.github.io/mtsac_tutorial/documentation.html"},
+    {"label": "Team stats", "icon": "chart", "href": "/mtsac-robotics/team-stats/"}
+  ],
+  "role": "I served as the lead programmer of the team, designing and optimizing autonomous routines for competitions where the robot had 30 seconds to score as many points as possible. I also led the programming skills challenge, where our robot achieved 74 points, the highest score in Mt.SAC Robotics Team history and the #1 autonomous skills score in California at the 2026 World Championship.",
+  "role_link": {"label": "Watch the World Skills run", "icon": "video", "href": "https://henrytran07.github.io/mtsac_tutorial/video.html"},
+  "built": [
+    "Led an 8-person programming subteam to 13th in Skills worldwide at the VEX U World Championship 2026.",
+    "Built an autonomous navigation system in C++ with two-wheel odometry, IMU heading fusion, and PID controllers with anti-windup and derivative filtering.",
+    "Used the VEX Vision Sensor for goal alignment, earning the Think Award at EZ-Competition.",
+    "Built a team website archiving the Push Back season, documenting CAD models, engineering notebooks, and source code."
+  ],
+  "conclusion": "The experience exceeded my expectations and became one of the steepest learning curves I have ever experienced. There were days where I spent 12-15 hours in the room fine-tuning autonomous routines, fixing issues, and so on. This journey became the foundation that inspired me to continue pursuing engineering opportunities through future teams at UCLA.",
+  "stats": {
+    "our_team": "MTSAC1",
+    "credit": "inspired by robotstatistics"
+  }
+}

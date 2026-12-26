@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+
+{% block content %}
+<article class="page wrap">
+  <header class="page__header">
+    <a class="text-link page__back" href="/#experience">{{ icon("back") }}Experience</a>
+    <p class="page__eyebrow">{{ robotics.venue }}</p>
+    <h1 class="page__title">Mt.SAC Robotics Team</h1>
+    <p class="page__deck">{{ robotics.about }}</p>
+    <div class="button-row">
+      {% for link in robotics.links %}
+      <a class="button {{ 'button--primary' if loop.first else 'button--secondary' }}" href="{{ link.href }}">{{ icon(link.icon) }}{{ link.label }}</a>
+      {% endfor %}
+    </div>
+  </header>
+
+  <div class="rows">
+    <section class="row" aria-labelledby="robotics-role">
+      <h2 class="row__title" id="robotics-role">My role on the team</h2>
+      <div class="row__body">
+        <p class="prose">{{ robotics.role }}</p>
+        <a class="button button--secondary" href="{{ robotics.role_link.href }}">{{ icon(robotics.role_link.icon) }}{{ robotics.role_link.label }}</a>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="robotics-built">
+      <h2 class="row__title" id="robotics-built">What I did</h2>
+      <ul class="bullets">
+        {% for item in robotics.built %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="robotics-result">
+      <h2 class="row__title" id="robotics-result">Result</h2>
+      <div class="row__body">
+        <p class="prose">We finished {{ stats.our_rank }}th of {{ stats.count }} teams in Skills at the VEX-U World Championship 2026, with a Skills score of {{ stats.our_score }}.</p>
+        <a class="text-link text-link--accent" href="/mtsac-robotics/team-stats/">{{ icon("chart") }}See where that sits in the field</a>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="robotics-team">
+      <h2 class="row__title" id="robotics-team">The team</h2>
+      <ul class="roster">
+        {% for member in robotics.members %}
+        <li{% if member == robotics.me %} class="me"{% endif %}>{{ member }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="robotics-conclusion">
+      <h2 class="row__title" id="robotics-conclusion">Conclusion</h2>
+      <p class="prose">{{ robotics.conclusion }}</p>
+    </section>
+  </div>
+</article>
+{% endblock %}

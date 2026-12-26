@@ -1,50 +1,127 @@
 [
   {
-    "link": "https://github.com/henrytran07/image-classifier",
-    "image": {
-      "image_link": "/static/images/fashion_mnist.png",
-      "width": 1600,
-      "height": 1600
-    },
+    "slug": "fashion-mnist-classifier",
     "name": "Fashion-MNIST Clothing Classifier",
-    "description": "Classified clothing items (t-shirts, trousers, etc) using a neural network dense model that was built from scratch",
-    "skills": [
-      "python",
-      "numpy",
-      "neural network",
-      "backpropagation",
-      "linear algebra"
-    ]
+    "date": "July 2026",
+    "categories": ["Machine Learning"],
+    "description": "Classified clothing items (t-shirts, trousers, etc.) using a dense neural network built from scratch in NumPy, with no autodiff framework.",
+    "link": "https://github.com/henrytran07/image-classifier",
+    "demo": "https://henrytran07-image-classifier.hf.space/",
+    "image": {
+      "base": "/static/images/projects/fashion-mnist",
+      "alt": "Grid of grayscale Fashion-MNIST samples: shirts, bags, sneakers, dresses and boots",
+      "fit": "cover"
+    },
+    "skills": ["Python", "NumPy", "FastAPI", "Backpropagation", "Linear algebra"],
+    "team": ["Henry Tran"],
+    "case_study": {
+      "problem": [
+        "This was a learning project to reinforce machine learning fundamentals: classify Fashion-MNIST images into 10 clothing classes with a neural network written in NumPy only, deriving every gradient by hand instead of relying on an autodiff framework."
+      ],
+      "approach": [
+        "The model is a fully connected network, 784 → 512 → 256 → 128 → 10, with ReLU hidden layers and a softmax output. Each hidden layer uses batch normalization and dropout (keep probability 0.8).",
+        "I hand-derived the forward and backward passes with matrix calculus, including the softmax/cross-entropy and batch normalization gradients."
+      ],
+      "implementation": [
+        "He weight initialization, mini-batch gradient descent, and Adam with bias correction, all on a vectorized (784, m) data layout.",
+        "Batch normalization keeps per-feature running statistics during training and uses them at inference.",
+        "A FastAPI web interface accepts an uploaded image, converts it to 28 × 28 grayscale, normalizes it, and returns the predicted label. The demo runs in a Docker container."
+      ],
+      "challenges": [
+        "Batch statistics have to be computed per feature across the batch axis, not as one global scalar over the whole matrix.",
+        "Softmax can underflow a probability to exactly zero, so activations are clipped before the log to keep the loss from becoming infinite or NaN.",
+        "A CNN version of the model is still in progress."
+      ],
+      "results": [
+        "The dense model reaches 90% test accuracy across the 10 clothing classes in 20 epochs.",
+        "Validation accuracy climbed from 85.9% after the first epoch to 90.0% at epoch 20."
+      ],
+      "figures": [
+        {"src": "/static/images/projects/fashion-mnist-accuracy.webp", "width": 1049, "height": 701, "alt": "Line chart of validation accuracy rising from about 0.86 to about 0.90 over 20 epochs", "caption": "Validation accuracy over 20 epochs."},
+        {"src": "/static/images/projects/fashion-mnist-loss.webp", "width": 1049, "height": 701, "alt": "Line chart of categorical cross-entropy loss over 20 epochs", "caption": "Categorical cross-entropy loss during training."}
+      ]
+    }
   },
   {
+    "slug": "sigma-4-guitar",
+    "name": "Σ4 Guitar",
+    "date": "August 2026",
+    "categories": ["Hardware", "Software Engineering"],
+    "description": "A full-octave electronic guitar built in 48 hours at UCLA HAcK, with a custom circuit and a web app that shows the frequency and note of each play in real time.",
     "link": "https://github.com/henrytran07/HAcK_2026_sigma",
+    "demo": null,
     "image": {
-      "image_link": "/static/images/sigma_4_guitar.jpeg",
-      "width": 2048,
-      "height": 1536
+      "base": "/static/images/projects/sigma-4-guitar",
+      "alt": "The Σ4 team at UCLA HAcK with the blue sigma-shaped electronic guitar on a table in front of them",
+      "fit": "cover"
     },
-    "name": "\u03a34 guitar",
-    "description": "Built an 8 octave electronic guitar with a built-in custom circuit and design the web app that is able to display the frequency and note of each play in real time",
-    "skills": [
-      "python",
-      "fastapi",
-      "html",
-      "css",
-      "micropython"
-    ]
+    "skills": ["Python", "FastAPI", "CircuitPython", "JavaScript", "HTML", "CSS"],
+    "team": ["Henry Tran", "Bertrand Wickam", "Bao Nguyen", "Dominic Agoncillo"],
+    "role": "I wrote the FastAPI backend and the browser front end, including the live visualizer. Teammates wrote the firmware, designed the circuit, and modeled the body.",
+    "case_study": {
+      "problem": [
+        "Σ4 was our entry for UCLA HAcK 2026, Battle of the Builds: a playable electronic instrument designed and built in 48 hours, with a site that visualizes what it is playing live."
+      ],
+      "approach": [
+        "The build has two halves that talk over USB serial. CircuitPython firmware on a Raspberry Pi Pico 2 W (RP2350) generates audio with a synthio engine over I2S and streams its state as newline-delimited JSON.",
+        "A FastAPI server reads that serial feed and drives a live browser visualizer."
+      ],
+      "implementation": [
+        "A matrix keypad gates the note and cycles through four waveforms: saw, square, sine, and noise. A slide potentiometer sets the pitch continuously from C4 (261.63 Hz) to C5 (523.25 Hz), and a second potentiometer sets the volume.",
+        "The firmware writes one JSON frame per line at roughly 20 Hz. The server finds the board by USB vendor ID, opens the port at 115200 baud, and reconnects on its own if the board is unplugged mid-set.",
+        "The visualizer draws a canvas oscilloscope with a note and frequency readout and a volume meter."
+      ],
+      "challenges": [
+        "A board that hangs still looks connected. Frame fields zero out when no frame has arrived within the last second, so the live page never animates on stale data.",
+        "The second USB serial endpoint is enabled in boot.py, which only runs at power-up, so the board has to be unplugged and replugged after it changes."
+      ],
+      "results": [
+        "A playable full-octave instrument with four waveforms and a live visualizer, built in 48 hours.",
+        "Known gaps: only three of the twelve keypad keys are mapped, and seat bookings on the band site are held in memory."
+      ],
+      "figures": [
+        {"src": "/static/images/projects/sigma-4-guitar-full.webp", "width": 1600, "height": 1200, "alt": "The Σ4 team at UCLA HAcK with the blue sigma-shaped electronic guitar", "caption": "The team and the finished instrument at UCLA HAcK."},
+        {"src": "/static/images/projects/sigma-4-schematic.webp", "width": 740, "height": 630, "alt": "KiCad schematic: a Raspberry Pi Pico wired to an I2S amplifier and speaker, a 3 by 4 matrix keypad, and two potentiometers", "caption": "The team's circuit schematic: Pico, I2S amplifier, matrix keypad, and two potentiometers."}
+      ]
+    }
   },
   {
-    "link": "https://github.com/henrytran07/ChessGame",
-    "image": {
-      "image_link": "/static/images/chess_board_image.png",
-      "width": 1520,
-      "height": 532
-    },
+    "slug": "chess-game",
     "name": "Chess Game",
-    "description": "built a fully playable chess game implementing legal moves, checkmate detection, the 50-move rule, and in-game warnings for invalid actions.",
-    "skills": [
-      "c++",
-      "dsa"
-    ]
+    "date": "Summer 2025",
+    "categories": ["Software Engineering"],
+    "description": "A fully playable chess game implementing legal moves, checkmate detection, the 50-move rule, and in-game warnings for invalid actions.",
+    "link": "https://github.com/henrytran07/ChessGame",
+    "demo": null,
+    "image": {
+      "base": "/static/images/projects/chess-game",
+      "alt": "Terminal screenshot of the chess board at the starting position, drawn as a text grid with piece labels",
+      "fit": "cover"
+    },
+    "skills": ["C++", "Object-oriented design", "Data structures and algorithms"],
+    "team": ["Henry Tran"],
+    "case_study": {
+      "problem": [
+        "Build a complete, playable chess game in the terminal that enforces the rules itself, so two players can only make legal moves and the game knows when it is over."
+      ],
+      "approach": [
+        "I designed an object-oriented engine from scratch: an abstract base class for the board and pieces, with polymorphic piece subclasses that each encapsulate their own legal-move logic."
+      ],
+      "implementation": [
+        "Board state is modeled with std::set and std::map, plus a custom position hash for efficient updates.",
+        "Full rules enforcement: check and checkmate detection, pawn promotion to a queen, rook, bishop, or knight, stalemate, insufficient material, and the 50-move rule.",
+        "The board prints as a text grid with labeled pieces, and invalid actions produce an in-game warning. The project builds with a Makefile and needs C++17 or later."
+      ],
+      "challenges": [
+        "Checkmate and stalemate cannot be decided from one piece in isolation; the engine has to consider every legal move available to the side to move.",
+        "Draw rules need state beyond the current board, such as the move counter behind the 50-move rule."
+      ],
+      "results": [
+        "A two-player chess game that runs in the terminal with full rules enforcement."
+      ],
+      "figures": [
+        {"src": "/static/images/projects/chess-game-board.webp", "width": 1520, "height": 532, "alt": "Terminal screenshot of the chess board at the starting position with pieces labeled R1, Kn1, B1, Q1, K1 and pawns P1 to P16", "caption": "The board as it prints in the terminal."}
+      ]
+    }
   }
 ]
