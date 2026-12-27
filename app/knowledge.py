@@ -52,8 +52,8 @@ def get_experience():
                 "title": job["title"],
                 "organization": job["company"],
                 "dates": job["timeline"],
-                "summary": plain(job["description"]),
-                "details": job["bullets"],
+                "team_result": job["result"],
+                "henrys_contributions": job["bullets"],
                 "technologies": job["tech"],
             }
             for job in data["experience"]
@@ -125,7 +125,7 @@ def facts():
             "looking_for": site["seeking"],
             "year": "Third Year at UCLA, B.S. Electrical Engineering",
             "interests": site["about"]["focus"],
-            "outside_of_engineering": site["about"]["personal"],
+            "outside_of_engineering": site["about"]["outside"],
         },
         "education": data["cv"]["education"],
         "coursework": get_coursework(),
@@ -192,8 +192,11 @@ def compact_profile():
         f"Introduction (his words): {person['introduction']}",
         f"Looking for: {', '.join(person['looking_for'])}",
         f"Interests: {', '.join(person['interests'])}",
-        f"Outside of engineering: {person['outside_of_engineering']}",
-        "Education: " + "; ".join(f"{s['major']}, {s['name']} ({s['graduation_year']})" for s in data["education"]),
+        f"Outside of engineering: {', '.join(person['outside_of_engineering'])}",
+        "Education: " + "; ".join(
+            f"{s['major']}, {s['name']} ({'expected ' if s.get('expected') else ''}{s['graduation_year']})"
+            for s in data["education"]
+        ),
         "Latest coursework: " + "; ".join(
             f"{term['term']} at {term['school']}: " + ", ".join(f"{c['code']} {c['title']}" for c in term["courses"])
             for term in data["coursework"]["terms"]

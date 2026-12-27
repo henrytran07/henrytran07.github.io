@@ -63,7 +63,7 @@
           <li>
             <a class="nav__link" href="{{ ('#' ~ anchor) if home and anchor else destination.href }}"
                {%- if anchor %} data-spy="{{ anchor }}"{% endif %}
-               {%- if not home and id == page.key %} aria-current="page"{% endif %}>{{ destination.label }}</a>
+               {%- if not home and id == page.key %} aria-current="page"{% endif %}>{{ destination.nav_label }}</a>
           </li>
           {% endfor %}
         </ul>

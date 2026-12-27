@@ -1,0 +1,197 @@
+/* Print layout for the CV document at /cv/print/. tools/make_cv_pdf.py prints this page
+   to data/files/Henry_Tran_CV.pdf. */
+
+@page {
+  size: Letter;
+  margin: 0.6in 0.7in;
+}
+
+.cv-doc {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --line: #d0d0d0;
+  --line-strong: #b0b0b0;
+  --text: #000000;
+  --text-2: #222222;
+  --text-3: #444444;
+  --accent-text: #003b5c;
+  display: block;
+  min-height: 0;
+  background: #ffffff;
+  font-size: 9.5pt;
+  line-height: 1.45;
+}
+
+.cv-doc__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 1rem;
+  background: #f4f5f7;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+
+.cv-doc__page {
+  max-width: 7.1in;
+  margin: 0 auto;
+  padding: 0.6in 1rem;
+}
+
+.cv-doc__head {
+  padding-bottom: 0.8rem;
+}
+
+.cv-doc__name {
+  font-size: 22pt;
+  letter-spacing: -0.03em;
+}
+
+.cv-doc__role {
+  margin-top: 0.2rem;
+  color: var(--text-2);
+  font-size: 10.5pt;
+}
+
+.cv-doc__links {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 0.35rem;
+  font-size: 9pt;
+}
+
+.cv-doc__links span {
+  white-space: nowrap;
+}
+
+.cv-doc__links span + span::before {
+  content: "|";
+  margin-inline: 0.5rem;
+  color: var(--line-strong);
+}
+
+.cv-doc__links a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.cv-doc .row {
+  break-inside: auto;
+}
+
+.cv-doc .no-print {
+  display: none;
+}
+
+.row {
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.5rem 1.25rem;
+  padding-block: 0.75rem;
+}
+
+.row__title {
+  font-size: 11pt;
+}
+
+.row__body > * + * {
+  margin-top: 0.6rem;
+}
+
+.cv-item,
+.course,
+.spec__row,
+.term__title {
+  break-inside: avoid;
+  break-after: auto;
+}
+
+.row__title,
+.term__title {
+  break-after: avoid;
+}
+
+.cv-item {
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 0.45rem;
+}
+
+.cv-item__title,
+.term__title {
+  font-size: 10.5pt;
+}
+
+.cv-item__meta {
+  margin-top: 0.05rem;
+  font-size: 9.5pt;
+}
+
+.cv-item__meta--mono,
+.course__category {
+  font-size: 8.5pt;
+}
+
+.cv-item .text-link,
+.cv-item .button-row {
+  margin-top: 0.15rem;
+  font-size: 9pt;
+}
+
+.course {
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 0.4rem;
+}
+
+.course__topics {
+  margin-top: 0.1rem;
+  font-size: 9pt;
+}
+
+.term__title {
+  margin-bottom: 0.4rem;
+}
+
+.term + .term {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+}
+
+.spec__row {
+  grid-template-columns: 11rem minmax(0, 1fr);
+  padding-block: 0.4rem;
+}
+
+.credit {
+  margin-top: 0.75rem;
+  font-size: 8.5pt;
+}
+
+@media screen and (max-width: 40rem) {
+  .cv-doc .row,
+  .cv-doc .spec__row {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-doc__links {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .cv-doc__links span + span::before {
+    content: none;
+  }
+}
+
+@media print {
+  .cv-doc__bar {
+    display: none;
+  }
+
+  .cv-doc__page {
+    max-width: none;
+    padding: 0;
+  }
+}

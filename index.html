@@ -21,7 +21,7 @@
       })();
     </script>
     <link rel="preload" href="/static/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/static/css/site.css?v=de53339ae9">
+    <link rel="stylesheet" href="/static/css/site.css?v=3d0b2dda6b">
     <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
@@ -40,7 +40,7 @@
     <meta name="twitter:description" content="Henry Tran is an electrical engineering student at UCLA looking for software engineering, machine learning, and hardware internships.">
     <meta name="twitter:image" content="https://henrytran07.github.io/static/images/og.jpg">
     <script type="application/ld+json">
-      {"@context": "https://schema.org", "@graph": [{"@id": "https://henrytran07.github.io/#website", "@type": "WebSite", "inLanguage": "en", "name": "Henry Tran", "url": "https://henrytran07.github.io/"}, {"@id": "https://henrytran07.github.io/#person", "@type": "Person", "affiliation": {"@type": "CollegeOrUniversity", "name": "University of California, Los Angeles"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Mount San Antonio College"}, "description": "Henry Tran is an electrical engineering student at UCLA looking for software engineering, machine learning, and hardware internships.", "email": "mailto:henrytran07@ucla.edu", "image": "https://henrytran07.github.io/static/images/profile.jpg", "knowsAbout": ["Electrical engineering", "Machine learning", "Artificial intelligence", "Robotics"], "name": "Henry Tran", "sameAs": ["https://github.com/henrytran07", "https://www.linkedin.com/in/henry-tran-8b6025314/"], "url": "https://henrytran07.github.io/"}]}
+      {"@context": "https://schema.org", "@graph": [{"@id": "https://henrytran07.github.io/#website", "@type": "WebSite", "inLanguage": "en", "name": "Henry Tran", "url": "https://henrytran07.github.io/"}, {"@id": "https://henrytran07.github.io/#person", "@type": "Person", "affiliation": {"@type": "CollegeOrUniversity", "name": "University of California, Los Angeles"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Mount San Antonio College"}, "description": "Henry Tran is an electrical engineering student at UCLA looking for software engineering, machine learning, and hardware internships.", "email": "mailto:henrytran07@ucla.edu", "image": "https://henrytran07.github.io/static/images/profile.jpg", "knowsAbout": ["Software Engineering", "Machine Learning and Artificial Intelligence", "Electrical Engineering", "Robotics and Embedded Systems"], "name": "Henry Tran", "sameAs": ["https://github.com/henrytran07", "https://www.linkedin.com/in/henry-tran-8b6025314/"], "url": "https://henrytran07.github.io/"}]}
     </script>
   </head>
 
@@ -59,9 +59,6 @@
           </li>
           <li>
             <a class="nav__link" href="#experience" data-spy="experience">Experience</a>
-          </li>
-          <li>
-            <a class="nav__link" href="#research" data-spy="research">Research</a>
           </li>
           <li>
             <a class="nav__link" href="#projects" data-spy="projects">Projects</a>
@@ -134,34 +131,38 @@
     <div class="section__head">
       <h2 class="section__title" id="about-title">About</h2>
     </div>
-    <div class="bento">
-      <div class="tile tile--lead">
-        <p class="tile__lead">What draws me in is problem solving, optimization, and building systems: turning complex ideas into systems that balance simplicity, autonomy, and usability while remaining intuitive to interact with.</p>
-        <p>So far that has meant machine learning research on distilling feedback into lightweight models, autonomous routines for competition robots, and the projects in my <a href="https://github.com/henrytran07" rel="noopener">repositories</a>.</p>
-      </div>
-      <div class="tile tile--side">
-        <h3 class="tile__title">Education</h3>
-        <ul class="tile__rows">
-          <li><strong>B.S. Electrical Engineering</strong><span>University of California, Los Angeles, 2028</span></li>
-          <li><strong>AA Mathematics</strong><span>Mount San Antonio College, 2026</span></li>
+    <div class="about">
+      <div class="about__block">
+        <h3 class="about__title">Education</h3>
+        <ul class="about__list">
+          <li class="about__pair"><strong>B.S. Electrical Engineering</strong><span>UCLA, expected 2028</span></li>
+          <li class="about__pair"><strong>A.A. Mathematics</strong><span>Mount San Antonio College, 2026</span></li>
         </ul>
       </div>
-      <div class="tile tile--side">
-        <h3 class="tile__title">Interests</h3>
-        <p>Electrical engineering, Machine learning, Artificial intelligence, Robotics</p>
+      <div class="about__block">
+        <h3 class="about__title">Areas of interest</h3>
+        <ul class="about__list">
+          <li>Software Engineering</li>
+          <li>Machine Learning and Artificial Intelligence</li>
+          <li>Electrical Engineering</li>
+          <li>Robotics and Embedded Systems</li>
+        </ul>
       </div>
-      <div class="tile tile--side">
-        <h3 class="tile__title">Outside of engineering</h3>
-        <p>I enjoy working out, exploring matcha spots and traveling.</p>
-        <p class="tile__inline"><a class="text-link text-link--accent" href="/misc/">More in misc</a></p>
+      <div class="about__block">
+        <h3 class="about__title">Outside of engineering</h3>
+        <ul class="about__list">
+          <li>Fitness</li>
+          <li>Exploring matcha spots</li>
+          <li>Traveling</li>
+          <li><a class="text-link text-link--accent" href="/misc/">More on the misc page</a></li>
+        </ul>
       </div>
-      <div class="tile tile--side">
-        <h3 class="tile__title">Resume and CV</h3>
-        <p>One page as a PDF, or the longer version with coursework.</p>
-        <p class="tile__inline">
-          <a class="text-link text-link--accent" href="/data/files/Henry_Tran.pdf"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Resume (PDF)</a>
-          <a class="text-link text-link--accent" href="/cv/">Full CV</a>
-        </p>
+      <div class="about__block">
+        <h3 class="about__title">Professional documents</h3>
+        <ul class="about__list">
+          <li><a class="text-link text-link--accent" href="/data/files/Henry_Tran.pdf"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View resume</a></li>
+          <li><a class="text-link text-link--accent" href="/cv/"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>View CV</a></li>
+        </ul>
       </div>
     </div>
   </div>
@@ -170,27 +171,43 @@
 <section class="section" id="experience" data-section aria-labelledby="experience-title">
   <div class="wrap section__grid">
     <div class="section__head">
-      <h2 class="section__title" id="experience-title">Experience</h2>
+      <h2 class="section__title" id="experience-title">Experience &amp; Research</h2>
       <p class="section__note">Most recent first.</p>
     </div>
     <ol class="timeline">
-      <li class="timeline__item" data-reveal>
+      <li class="timeline__item" id="research" data-reveal>
         <p class="timeline__date"><time datetime="2025-05">May 2025</time> – <time datetime="2026-07">Jul 2026</time></p>
         <div class="timeline__body">
           <h3 class="timeline__role">Machine Learning Researcher</h3>
           <p class="timeline__org">ML Student Research Team</p>
-          <p class="timeline__summary">Co-authored <em>Before You Scale: The Cost of Supervision Mismatch in PRM Distillation</em>, accepted to the <strong>COLM 2026 ER Workshop</strong>.</p>
-          <ul class="bullets">
-            <li>Built a PRM distillation pipeline training Qwen2.5-1.5B/3B verifiers with LoRA score and score-plus-critique heads on step-level labels from a Gemma-4-26B teacher, evaluated on 6,505 ProcessBench-MATH steps by ROC-AUC/PR-AUC with sequence-cluster bootstrap over 4 seeds.</li>
-            <li>Ran fixed-student ablations to trace a failed distillation to label rendering rather than model capacity, recovering 0.61 → 0.74 ROC-AUC at 0.3 GPU-hours versus a ~15 GPU-hour recipe sweep.</li>
-          </ul>
+          <div class="entry__paper">
+            <p class="entry__venue">Accepted, COLM 2026 ER Workshop, San Francisco</p>
+            <p class="entry__paper-title"><a href="/before-you-scale/">Before You Scale: The Cost of Supervision Mismatch in PRM Distillation</a></p>
+            <p class="paper__authors">Saksham Kapoor, <span class="me">Henry Tran</span>, Edward Lue Chee Lip, Charlotte Le</p>
+          </div>
+          <div class="entry__block">
+            <h4 class="entry__label">What the team found</h4>
+            <p>We tested whether a small verifier model learns better when its teacher can see a worked solution while scoring each reasoning step. The teacher did benefit from the extra information, but the 1.5B student never inherited it: both training conditions were statistically indistinguishable, and neither beat a majority-vote baseline.</p>
+          </div>
+          <div class="entry__block">
+            <h4 class="entry__label">My contributions</h4>
+            <ul class="bullets">
+              <li>Built a PRM distillation pipeline training Qwen2.5-1.5B/3B verifiers with LoRA score and score-plus-critique heads on step-level labels from a Gemma-4-26B teacher, evaluated on 6,505 ProcessBench-MATH steps by ROC-AUC/PR-AUC with sequence-cluster bootstrap over 4 seeds.</li>
+              <li>Ran fixed-student ablations to trace a failed distillation to label rendering rather than model capacity, recovering 0.61 → 0.74 ROC-AUC at 0.3 GPU-hours versus a ~15 GPU-hour recipe sweep.</li>
+            </ul>
+          </div>
           <ul class="tag-list" aria-label="Technologies">
   <li>LoRA</li>
   <li>Qwen2.5</li>
   <li>ProcessBench-MATH</li>
   <li>ROC-AUC / PR-AUC</li>
 </ul>
-          <a class="text-link text-link--accent" href="/before-you-scale/">Read about the research</a>
+          <div class="button-row">
+            <a class="button button--primary button--small" href="/before-you-scale/">Read the research page</a>
+            <a class="button button--secondary button--small" href="https://openreview.net/forum?id=gKNwyhDxPk" rel="noopener"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Paper on OpenReview</a>
+            <a class="button button--secondary button--small" href="https://github.com/edward-lcl/feedback-distillation/blob/b80a1d0df7235c72a68c031f6985d747d56f3bca/paper/slfd_colm_er_final.pdf" rel="noopener"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>PDF</a>
+            <a class="button button--secondary button--small" href="https://github.com/edward-lcl/feedback-distillation" rel="noopener"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.3c0 4.5 2.9 8.3 6.8 9.7.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.2 0-1.1.4-2 1-2.8-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1.1.8-.2 1.7-.3 2.5-.3s1.7.1 2.5.3c1.9-1.4 2.7-1.1 2.7-1.1.5 1.4.2 2.4.1 2.7.6.8 1 1.7 1 2.8 0 4-2.4 4.9-4.6 5.2.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.3 10.3 0 0 0 22 12.3C22 6.6 17.5 2 12 2z"/></svg>Code</a>
+          </div>
         </div>
       </li>
       <li class="timeline__item" data-reveal>
@@ -198,55 +215,30 @@
         <div class="timeline__body">
           <h3 class="timeline__role">Team Lead Programmer</h3>
           <p class="timeline__org">Mt.SAC Robotics Team</p>
-          <p class="timeline__summary">Placed 13th overall in Skills at the <strong>VEX-U World Championship 2026</strong>.</p>
-          <ul class="bullets">
-            <li>Led an 8-person programming subteam to 13th in Skills worldwide at the VEX U World Championship 2026 and the highest autonomous skills score in California.</li>
-            <li>Built an autonomous navigation system in C++ with two-wheel odometry, IMU heading fusion, and PID controllers with anti-windup and derivative filtering, using the VEX Vision Sensor for goal alignment, earning the Think Award at EZ-Competition.</li>
-            <li>Built a team website archiving the Push Back season, documenting CAD models, engineering notebooks, and source code.</li>
-          </ul>
+          <div class="entry__block">
+            <h4 class="entry__label">Team result</h4>
+            <p>13th in Skills worldwide at the VEX U World Championship 2026, with the highest autonomous skills score in California.</p>
+          </div>
+          <div class="entry__block">
+            <h4 class="entry__label">My contributions</h4>
+            <ul class="bullets">
+              <li>Led the team&#39;s 8-person programming subteam.</li>
+              <li>Built an autonomous navigation system in C++ with two-wheel odometry, IMU heading fusion, and PID controllers with anti-windup and derivative filtering, using the VEX Vision Sensor for goal alignment, earning the Think Award at EZ-Competition.</li>
+              <li>Built a team website archiving the Push Back season, documenting CAD models, engineering notebooks, and source code.</li>
+            </ul>
+          </div>
           <ul class="tag-list" aria-label="Technologies">
   <li>C++</li>
   <li>VEX V5 SDK</li>
   <li>Odometry</li>
   <li>PID control</li>
 </ul>
-          <a class="text-link text-link--accent" href="/mtsac-robotics/">See the robotics season</a>
+          <div class="button-row">
+            <a class="button button--primary button--small" href="/mtsac-robotics/">See the robotics season</a>
+          </div>
         </div>
       </li>
     </ol>
-  </div>
-</section>
-
-<section class="section" id="research" data-section aria-labelledby="research-title">
-  <div class="wrap section__grid">
-    <div class="section__head">
-      <h2 class="section__title" id="research-title">Research</h2>
-      <p class="section__note">Publications and what I contributed.</p>
-    </div>
-    <article class="paper" data-reveal>
-      <p class="paper__venue">Accepted, COLM 2026 ER Workshop, San Francisco</p>
-      <h3 class="paper__title"><a href="/before-you-scale/">Before You Scale: The Cost of Supervision Mismatch in PRM Distillation</a></h3>
-      <p class="paper__authors">Saksham Kapoor, <span class="me">Henry Tran</span>, Edward Lue Chee Lip, Charlotte Le</p>
-      <div class="paper__columns">
-        <div>
-          <h4>Summary</h4>
-          <p>We tested whether a small verifier model learns better when its teacher can see a worked solution while scoring each reasoning step. The teacher did benefit from the extra information, but the 1.5B student never inherited it: both training conditions were statistically indistinguishable, and neither beat a majority-vote baseline.</p>
-        </div>
-        <div>
-          <h4>My contributions</h4>
-          <ul class="bullets">
-            <li>Built a PRM distillation pipeline training Qwen2.5-1.5B/3B verifiers with LoRA score and score-plus-critique heads on step-level labels from a Gemma-4-26B teacher, evaluated on 6,505 ProcessBench-MATH steps by ROC-AUC/PR-AUC with sequence-cluster bootstrap over 4 seeds.</li>
-            <li>Ran fixed-student ablations to trace a failed distillation to label rendering rather than model capacity, recovering 0.61 → 0.74 ROC-AUC at 0.3 GPU-hours versus a ~15 GPU-hour recipe sweep.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="button-row">
-        <a class="button button--primary button--small" href="/before-you-scale/">Read the project page</a>
-        <a class="button button--secondary button--small" href="https://openreview.net/forum?id=gKNwyhDxPk" rel="noopener"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Paper on OpenReview</a>
-        <a class="button button--secondary button--small" href="https://github.com/edward-lcl/feedback-distillation/blob/b80a1d0df7235c72a68c031f6985d747d56f3bca/paper/slfd_colm_er_final.pdf" rel="noopener"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>PDF</a>
-        <a class="button button--secondary button--small" href="https://github.com/edward-lcl/feedback-distillation" rel="noopener"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.3c0 4.5 2.9 8.3 6.8 9.7.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.2 0-1.1.4-2 1-2.8-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1.1.8-.2 1.7-.3 2.5-.3s1.7.1 2.5.3c1.9-1.4 2.7-1.1 2.7-1.1.5 1.4.2 2.4.1 2.7.6.8 1 1.7 1 2.8 0 4-2.4 4.9-4.6 5.2.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.3 10.3 0 0 0 22 12.3C22 6.6 17.5 2 12 2z"/></svg>Code</a>
-      </div>
-    </article>
   </div>
 </section>
 
@@ -446,7 +438,7 @@
       </div>
     </footer>
 
-<script type="application/json" id="site-routes">[{"description": "The homepage", "external": false, "href": "/", "id": "home", "kind": "page", "label": "Home", "path": "/", "section": ""}, {"description": "Who Henry is, education and interests", "external": false, "href": "/#about", "id": "about", "kind": "section", "label": "About", "path": "/", "section": "about"}, {"description": "Research and robotics roles, most recent first", "external": false, "href": "/#experience", "id": "experience", "kind": "section", "label": "Experience", "path": "/", "section": "experience"}, {"description": "Publications and Henry\u0027s contributions", "external": false, "href": "/#research", "id": "research", "kind": "section", "label": "Research", "path": "/", "section": "research"}, {"description": "Project cards with case studies and code", "external": false, "href": "/#projects", "id": "projects", "kind": "section", "label": "Projects", "path": "/", "section": "projects"}, {"description": "Languages, ML, software, embedded systems and tools", "external": false, "href": "/#skills", "id": "skills", "kind": "section", "label": "Technical skills", "path": "/", "section": "skills"}, {"description": "Email, GitHub and LinkedIn", "external": false, "href": "/#contact", "id": "contact", "kind": "section", "label": "Contact", "path": "/", "section": "contact"}, {"description": "Education, publication, projects, coursework and skills", "external": false, "href": "/cv/", "id": "cv", "kind": "page", "label": "CV", "path": "/cv/", "section": ""}, {"description": "Courses by term on the CV", "external": false, "href": "/cv/#coursework", "id": "coursework", "kind": "section", "label": "Coursework", "path": "/cv/", "section": "coursework"}, {"description": "Henry outside of engineering, plus notes", "external": false, "href": "/misc/", "id": "misc", "kind": "page", "label": "Misc", "path": "/misc/", "section": ""}, {"description": "Henry\u0027s season as lead programmer at VEX-U Worlds", "external": false, "href": "/mtsac-robotics/", "id": "robotics", "kind": "page", "label": "Mt.SAC Robotics", "path": "/mtsac-robotics/", "section": ""}, {"description": "Skills score distribution and leaderboard", "external": false, "href": "/mtsac-robotics/team-stats/", "id": "team-stats", "kind": "page", "label": "Team stats", "path": "/mtsac-robotics/team-stats/", "section": ""}, {"description": "Before You Scale: The Cost of Supervision Mismatch in PRM Distillation (COLM 2026 ER Workshop)", "external": false, "href": "/before-you-scale/", "id": "before-you-scale", "kind": "publication", "label": "Before You Scale", "path": "/before-you-scale/", "section": ""}, {"description": "One-page resume", "external": false, "href": "/data/files/Henry_Tran.pdf", "id": "resume", "kind": "file", "label": "Resume (PDF)", "path": "/data/files/Henry_Tran.pdf", "section": ""}, {"description": "The full CV as a PDF", "external": false, "href": "/data/files/Henry_Tran_CV.pdf", "id": "cv-pdf", "kind": "file", "label": "CV (PDF)", "path": "/data/files/Henry_Tran_CV.pdf", "section": ""}, {"description": "github.com/henrytran07", "external": true, "href": "https://github.com/henrytran07", "id": "github", "kind": "external", "label": "GitHub", "path": "", "section": ""}, {"description": "Henry\u0027s LinkedIn profile", "external": true, "href": "https://www.linkedin.com/in/henry-tran-8b6025314/", "id": "linkedin", "kind": "external", "label": "LinkedIn", "path": "", "section": ""}, {"description": "henrytran07@ucla.edu", "external": true, "href": "mailto:henrytran07@ucla.edu", "id": "email", "kind": "external", "label": "Email Henry", "path": "", "section": ""}, {"description": "COLM 2026 ER Workshop", "external": true, "href": "https://openreview.net/forum?id=gKNwyhDxPk", "id": "paper-openreview", "kind": "external", "label": "Before You Scale: Paper on OpenReview", "path": "", "section": ""}, {"description": "COLM 2026 ER Workshop", "external": true, "href": "https://github.com/edward-lcl/feedback-distillation/blob/b80a1d0df7235c72a68c031f6985d747d56f3bca/paper/slfd_colm_er_final.pdf", "id": "paper-pdf", "kind": "external", "label": "Before You Scale: PDF", "path": "", "section": ""}, {"description": "COLM 2026 ER Workshop", "external": true, "href": "https://github.com/edward-lcl/feedback-distillation", "id": "paper-code", "kind": "external", "label": "Before You Scale: Code", "path": "", "section": ""}, {"description": "Classified clothing items (t-shirts, trousers, etc.) using a dense neural network built from scratch in NumPy, with no autodiff framework.", "external": false, "href": "/projects/fashion-mnist-classifier/", "id": "fashion-mnist-classifier", "kind": "project", "label": "Fashion-MNIST Clothing Classifier", "path": "/projects/fashion-mnist-classifier/", "section": ""}, {"description": "Source on GitHub", "external": true, "href": "https://github.com/henrytran07/image-classifier", "id": "fashion-mnist-classifier-code", "kind": "external", "label": "Fashion-MNIST Clothing Classifier: code", "path": "", "section": ""}, {"description": "Hosted demo", "external": true, "href": "https://henrytran07-image-classifier.hf.space/", "id": "fashion-mnist-classifier-demo", "kind": "external", "label": "Fashion-MNIST Clothing Classifier: live demo", "path": "", "section": ""}, {"description": "A full-octave electronic guitar built in 48 hours at UCLA HAcK, with a custom circuit and a web app that shows the frequency and note of each play in real time.", "external": false, "href": "/projects/sigma-4-guitar/", "id": "sigma-4-guitar", "kind": "project", "label": "\u03a34 Guitar", "path": "/projects/sigma-4-guitar/", "section": ""}, {"description": "Source on GitHub", "external": true, "href": "https://github.com/henrytran07/HAcK_2026_sigma", "id": "sigma-4-guitar-code", "kind": "external", "label": "\u03a34 Guitar: code", "path": "", "section": ""}, {"description": "A fully playable chess game implementing legal moves, checkmate detection, the 50-move rule, and in-game warnings for invalid actions.", "external": false, "href": "/projects/chess-game/", "id": "chess-game", "kind": "project", "label": "Chess Game", "path": "/projects/chess-game/", "section": ""}, {"description": "Source on GitHub", "external": true, "href": "https://github.com/henrytran07/ChessGame", "id": "chess-game-code", "kind": "external", "label": "Chess Game: code", "path": "", "section": ""}, {"description": "Programming notes", "external": false, "href": "/misc/programming/sqlite/", "id": "note-sqlite", "kind": "page", "label": "SQLite Notes", "path": "/misc/programming/sqlite/", "section": ""}]</script>
+<script type="application/json" id="site-routes">[{"description": "The homepage", "external": false, "href": "/", "id": "home", "kind": "page", "label": "Home", "path": "/", "section": ""}, {"description": "Who Henry is, education and interests", "external": false, "href": "/#about", "id": "about", "kind": "section", "label": "About", "path": "/", "section": "about"}, {"description": "Research and robotics roles, most recent first", "external": false, "href": "/#experience", "id": "experience", "kind": "section", "label": "Experience \u0026 Research", "path": "/", "section": "experience"}, {"description": "Henry\u0027s research entry under Experience \u0026 Research", "external": false, "href": "/#research", "id": "research", "kind": "section", "label": "Research", "path": "/", "section": "research"}, {"description": "Project cards with case studies and code", "external": false, "href": "/#projects", "id": "projects", "kind": "section", "label": "Projects", "path": "/", "section": "projects"}, {"description": "Languages, ML, software, embedded systems and tools", "external": false, "href": "/#skills", "id": "skills", "kind": "section", "label": "Technical skills", "path": "/", "section": "skills"}, {"description": "Email, GitHub and LinkedIn", "external": false, "href": "/#contact", "id": "contact", "kind": "section", "label": "Contact", "path": "/", "section": "contact"}, {"description": "Education, publication, projects, coursework and skills", "external": false, "href": "/cv/", "id": "cv", "kind": "page", "label": "CV", "path": "/cv/", "section": ""}, {"description": "Courses by term on the CV", "external": false, "href": "/cv/#coursework", "id": "coursework", "kind": "section", "label": "Coursework", "path": "/cv/", "section": "coursework"}, {"description": "Henry outside of engineering, plus notes", "external": false, "href": "/misc/", "id": "misc", "kind": "page", "label": "Misc", "path": "/misc/", "section": ""}, {"description": "Henry\u0027s season as lead programmer at VEX-U Worlds", "external": false, "href": "/mtsac-robotics/", "id": "robotics", "kind": "page", "label": "Mt.SAC Robotics", "path": "/mtsac-robotics/", "section": ""}, {"description": "Skills score distribution and leaderboard", "external": false, "href": "/mtsac-robotics/team-stats/", "id": "team-stats", "kind": "page", "label": "Team stats", "path": "/mtsac-robotics/team-stats/", "section": ""}, {"description": "Before You Scale: The Cost of Supervision Mismatch in PRM Distillation (COLM 2026 ER Workshop)", "external": false, "href": "/before-you-scale/", "id": "before-you-scale", "kind": "publication", "label": "Before You Scale", "path": "/before-you-scale/", "section": ""}, {"description": "One-page resume", "external": false, "href": "/data/files/Henry_Tran.pdf", "id": "resume", "kind": "file", "label": "Resume (PDF)", "path": "/data/files/Henry_Tran.pdf", "section": ""}, {"description": "The full CV as a PDF", "external": false, "href": "/data/files/Henry_Tran_CV.pdf", "id": "cv-pdf", "kind": "file", "label": "CV (PDF)", "path": "/data/files/Henry_Tran_CV.pdf", "section": ""}, {"description": "github.com/henrytran07", "external": true, "href": "https://github.com/henrytran07", "id": "github", "kind": "external", "label": "GitHub", "path": "", "section": ""}, {"description": "Henry\u0027s LinkedIn profile", "external": true, "href": "https://www.linkedin.com/in/henry-tran-8b6025314/", "id": "linkedin", "kind": "external", "label": "LinkedIn", "path": "", "section": ""}, {"description": "henrytran07@ucla.edu", "external": true, "href": "mailto:henrytran07@ucla.edu", "id": "email", "kind": "external", "label": "Email Henry", "path": "", "section": ""}, {"description": "COLM 2026 ER Workshop", "external": true, "href": "https://openreview.net/forum?id=gKNwyhDxPk", "id": "paper-openreview", "kind": "external", "label": "Before You Scale: Paper on OpenReview", "path": "", "section": ""}, {"description": "COLM 2026 ER Workshop", "external": true, "href": "https://github.com/edward-lcl/feedback-distillation/blob/b80a1d0df7235c72a68c031f6985d747d56f3bca/paper/slfd_colm_er_final.pdf", "id": "paper-pdf", "kind": "external", "label": "Before You Scale: PDF", "path": "", "section": ""}, {"description": "COLM 2026 ER Workshop", "external": true, "href": "https://github.com/edward-lcl/feedback-distillation", "id": "paper-code", "kind": "external", "label": "Before You Scale: Code", "path": "", "section": ""}, {"description": "Classified clothing items (t-shirts, trousers, etc.) using a dense neural network built from scratch in NumPy, with no autodiff framework.", "external": false, "href": "/projects/fashion-mnist-classifier/", "id": "fashion-mnist-classifier", "kind": "project", "label": "Fashion-MNIST Clothing Classifier", "path": "/projects/fashion-mnist-classifier/", "section": ""}, {"description": "Source on GitHub", "external": true, "href": "https://github.com/henrytran07/image-classifier", "id": "fashion-mnist-classifier-code", "kind": "external", "label": "Fashion-MNIST Clothing Classifier: code", "path": "", "section": ""}, {"description": "Hosted demo", "external": true, "href": "https://henrytran07-image-classifier.hf.space/", "id": "fashion-mnist-classifier-demo", "kind": "external", "label": "Fashion-MNIST Clothing Classifier: live demo", "path": "", "section": ""}, {"description": "A full-octave electronic guitar built in 48 hours at UCLA HAcK, with a custom circuit and a web app that shows the frequency and note of each play in real time.", "external": false, "href": "/projects/sigma-4-guitar/", "id": "sigma-4-guitar", "kind": "project", "label": "\u03a34 Guitar", "path": "/projects/sigma-4-guitar/", "section": ""}, {"description": "Source on GitHub", "external": true, "href": "https://github.com/henrytran07/HAcK_2026_sigma", "id": "sigma-4-guitar-code", "kind": "external", "label": "\u03a34 Guitar: code", "path": "", "section": ""}, {"description": "A fully playable chess game implementing legal moves, checkmate detection, the 50-move rule, and in-game warnings for invalid actions.", "external": false, "href": "/projects/chess-game/", "id": "chess-game", "kind": "project", "label": "Chess Game", "path": "/projects/chess-game/", "section": ""}, {"description": "Source on GitHub", "external": true, "href": "https://github.com/henrytran07/ChessGame", "id": "chess-game-code", "kind": "external", "label": "Chess Game: code", "path": "", "section": ""}, {"description": "Programming notes", "external": false, "href": "/misc/programming/sqlite/", "id": "note-sqlite", "kind": "page", "label": "SQLite Notes", "path": "/misc/programming/sqlite/", "section": ""}]</script>
 
 <button class="chat-launcher" type="button" data-chat-open aria-expanded="false" aria-controls="chat-panel">
   <svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 0 1-10.9 6.7L4 20l1.3-4.6A7.5 7.5 0 1 1 20 12z"/></svg>Ask loc ai
@@ -492,7 +484,7 @@
     <span class="chat__count" data-chat-count hidden></span>
   </p>
 </section>
-    <script src="/static/js/site.js?v=de53339ae9" defer></script>
-    <script src="/static/js/chat.js?v=de53339ae9" defer></script>
+    <script src="/static/js/site.js?v=3d0b2dda6b" defer></script>
+    <script src="/static/js/chat.js?v=3d0b2dda6b" defer></script>
   </body>
 </html>

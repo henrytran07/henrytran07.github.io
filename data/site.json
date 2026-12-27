@@ -46,15 +46,17 @@
     }
   ],
   "about": {
-    "lead": "What draws me in is problem solving, optimization, and building systems: turning complex ideas into systems that balance simplicity, autonomy, and usability while remaining intuitive to interact with.",
     "focus": [
-      "Electrical engineering",
-      "Machine learning",
-      "Artificial intelligence",
-      "Robotics"
+      "Software Engineering",
+      "Machine Learning and Artificial Intelligence",
+      "Electrical Engineering",
+      "Robotics and Embedded Systems"
     ],
-    "personal": "I enjoy working out, exploring matcha spots and traveling.",
-    "body": "So far that has meant machine learning research on distilling feedback into lightweight models, autonomous routines for competition robots, and the projects in my repositories."
+    "outside": [
+      "Fitness",
+      "Exploring matcha spots",
+      "Traveling"
+    ]
   },
   "skills": [
     {

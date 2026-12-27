@@ -1,0 +1,40 @@
+{% set link_base = site.url %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description }}">
+    <meta name="author" content="{{ site.name }}">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="{{ site.url }}{{ route('cv') }}">
+    <link rel="stylesheet" href="/static/css/site.css?v={{ asset_version }}">
+    <link rel="stylesheet" href="/static/css/cv-print.css?v={{ asset_version }}">
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  </head>
+
+  <body class="cv-doc">
+    <nav class="cv-doc__bar" aria-label="CV document">
+      <a href="{{ route('cv') }}">Back to the online CV</a>
+      <a href="{{ route('cv-pdf') }}" download>Download as PDF</a>
+    </nav>
+
+    <main class="cv-doc__page">
+      <header class="cv-doc__head">
+        <h1 class="cv-doc__name">{{ site.name }}</h1>
+        <p class="cv-doc__role">Electrical Engineering Student, UCLA</p>
+        <p class="cv-doc__links">
+          <span><a href="mailto:{{ site.email }}">{{ site.email }}</a></span>
+          <span><a href="{{ site.url }}/">{{ site.url | replace("https://", "") }}</a></span>
+          <span><a href="{{ site.links.github }}">{{ site.links.github | replace("https://", "") }}</a></span>
+          <span><a href="{{ site.links.linkedin }}">{{ site.links.linkedin | replace("https://www.", "") | trim("/") }}</a></span>
+        </p>
+      </header>
+
+      {% include "partials/cv-sections.html" %}
+
+      <p class="credit">Last updated {{ cv.updated }}</p>
+    </main>
+  </body>
+</html>

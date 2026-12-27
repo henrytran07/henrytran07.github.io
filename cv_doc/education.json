@@ -1,11 +1,16 @@
-[{
-  "name": "University of California, Los Angeles", 
-  "graduation_year": "2028", 
-  "major": "B.S. Electrical Engineering"
-}, 
-{
-  "name": "Mount San Antonio College", 
-  "graduation_year": "2026", 
-  "major": "AA Mathematics"
-}
+[
+  {
+    "name": "University of California, Los Angeles",
+    "short_name": "UCLA",
+    "graduation_year": "2028",
+    "expected": true,
+    "major": "B.S. Electrical Engineering"
+  },
+  {
+    "name": "Mount San Antonio College",
+    "short_name": "Mount San Antonio College",
+    "graduation_year": "2026",
+    "expected": false,
+    "major": "A.A. Mathematics"
+  }
 ]

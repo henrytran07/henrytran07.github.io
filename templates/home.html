@@ -82,35 +82,38 @@
     <div class="section__head">
       <h2 class="section__title" id="about-title">About</h2>
     </div>
-    <div class="bento">
-      <div class="tile tile--lead">
-        <p class="tile__lead">{{ site.about.lead }}</p>
-        <p>{{ site.about.body | replace("repositories", '<a href="' ~ site.links.github ~ '" rel="noopener">repositories</a>') | safe }}</p>
-      </div>
-      <div class="tile tile--side">
-        <h3 class="tile__title">Education</h3>
-        <ul class="tile__rows">
+    <div class="about">
+      <div class="about__block">
+        <h3 class="about__title">Education</h3>
+        <ul class="about__list">
           {% for school in cv.education %}
-          <li><strong>{{ school.major }}</strong><span>{{ school.name }}, {{ school.graduation_year }}</span></li>
+          <li class="about__pair"><strong>{{ school.major }}</strong><span>{{ school.short_name }}, {{ "expected " if school.expected }}{{ school.graduation_year }}</span></li>
           {% endfor %}
         </ul>
       </div>
-      <div class="tile tile--side">
-        <h3 class="tile__title">Interests</h3>
-        <p>{{ site.about.focus | join(", ") }}</p>
+      <div class="about__block">
+        <h3 class="about__title">Areas of interest</h3>
+        <ul class="about__list">
+          {% for item in site.about.focus %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
       </div>
-      <div class="tile tile--side">
-        <h3 class="tile__title">Outside of engineering</h3>
-        <p>{{ site.about.personal }}</p>
-        <p class="tile__inline"><a class="text-link text-link--accent" href="{{ route('misc') }}">More in misc</a></p>
+      <div class="about__block">
+        <h3 class="about__title">Outside of engineering</h3>
+        <ul class="about__list">
+          {% for item in site.about.outside %}
+          <li>{{ item }}</li>
+          {% endfor %}
+          <li><a class="text-link text-link--accent" href="{{ route('misc') }}">More on the misc page</a></li>
+        </ul>
       </div>
-      <div class="tile tile--side">
-        <h3 class="tile__title">Resume and CV</h3>
-        <p>One page as a PDF, or the longer version with coursework.</p>
-        <p class="tile__inline">
-          <a class="text-link text-link--accent" href="{{ route('resume') }}">{{ icon("download") }}Resume (PDF)</a>
-          <a class="text-link text-link--accent" href="{{ route('cv') }}">Full CV</a>
-        </p>
+      <div class="about__block">
+        <h3 class="about__title">Professional documents</h3>
+        <ul class="about__list">
+          <li><a class="text-link text-link--accent" href="{{ route('resume') }}">{{ icon("file") }}View resume</a></li>
+          <li><a class="text-link text-link--accent" href="{{ route('cv') }}">{{ icon("file") }}View CV</a></li>
+        </ul>
       </div>
     </div>
   </div>
@@ -119,62 +122,48 @@
 <section class="section" id="experience" data-section aria-labelledby="experience-title">
   <div class="wrap section__grid">
     <div class="section__head">
-      <h2 class="section__title" id="experience-title">Experience</h2>
+      <h2 class="section__title" id="experience-title">Experience &amp; Research</h2>
       <p class="section__note">Most recent first.</p>
     </div>
     <ol class="timeline">
       {% for job in experience %}
-      <li class="timeline__item" data-reveal>
+      <li class="timeline__item"{% if job.anchor %} id="{{ job.anchor }}"{% endif %} data-reveal>
         <p class="timeline__date"><time datetime="{{ job.start }}">{{ job.timeline.split(" – ")[0] }}</time> – <time datetime="{{ job.end }}">{{ job.timeline.split(" – ")[1] }}</time></p>
         <div class="timeline__body">
           <h3 class="timeline__role">{{ job.title }}</h3>
           <p class="timeline__org">{{ job.company }}</p>
-          <p class="timeline__summary">{{ job.description | safe }}</p>
-          <ul class="bullets">
-            {% for bullet in job.bullets %}
-            <li>{{ bullet }}</li>
-            {% endfor %}
-          </ul>
+          {% if job.paper %}
+          <div class="entry__paper">
+            <p class="entry__venue">{{ job.paper.status }}, {{ job.paper.venue }}, {{ job.paper.venue_location }}</p>
+            <p class="entry__paper-title"><a href="{{ route(job.paper.slug) }}">{{ job.paper.title }}</a></p>
+            <p class="paper__authors">{{ authors(job.paper.authors, job.paper.me) }}</p>
+          </div>
+          {% endif %}
+          <div class="entry__block">
+            <h4 class="entry__label">{{ job.result_label }}</h4>
+            <p>{{ job.result }}</p>
+          </div>
+          <div class="entry__block">
+            <h4 class="entry__label">My contributions</h4>
+            <ul class="bullets">
+              {% for bullet in job.bullets %}
+              <li>{{ bullet }}</li>
+              {% endfor %}
+            </ul>
+          </div>
           {{ tags(job.tech) }}
-          <a class="text-link text-link--accent" href="{{ route(job.route) }}">{{ job.link_label }}</a>
+          <div class="button-row">
+            <a class="button button--primary button--small" href="{{ route(job.route) }}">{{ job.link_label }}</a>
+            {% if job.paper %}
+            {% for link in job.paper.links %}
+            <a class="button button--secondary button--small" href="{{ link.href }}" rel="noopener">{{ icon(link.icon) }}{{ link.label }}</a>
+            {% endfor %}
+            {% endif %}
+          </div>
         </div>
       </li>
       {% endfor %}
     </ol>
-  </div>
-</section>
-
-<section class="section" id="research" data-section aria-labelledby="research-title">
-  <div class="wrap section__grid">
-    <div class="section__head">
-      <h2 class="section__title" id="research-title">Research</h2>
-      <p class="section__note">Publications and what I contributed.</p>
-    </div>
-    <article class="paper" data-reveal>
-      <p class="paper__venue">{{ research.status }}, {{ research.venue }}, {{ research.venue_location }}</p>
-      <h3 class="paper__title"><a href="{{ route(research.slug) }}">{{ research.title }}</a></h3>
-      <p class="paper__authors">{{ authors(research.authors, research.me) }}</p>
-      <div class="paper__columns">
-        <div>
-          <h4>Summary</h4>
-          <p>{{ research.summary }}</p>
-        </div>
-        <div>
-          <h4>My contributions</h4>
-          <ul class="bullets">
-            {% for item in research.contributions %}
-            <li>{{ item }}</li>
-            {% endfor %}
-          </ul>
-        </div>
-      </div>
-      <div class="button-row">
-        <a class="button button--primary button--small" href="{{ route(research.slug) }}">Read the project page</a>
-        {% for link in research.links %}
-        <a class="button button--secondary button--small" href="{{ link.href }}" rel="noopener">{{ icon(link.icon) }}{{ link.label }}</a>
-        {% endfor %}
-      </div>
-    </article>
   </div>
 </section>
 

@@ -10,7 +10,8 @@ templates/          Jinja sources. The single source of truth for every page
   base.html           head, metadata, floating nav, footer, chat widget, scripts
   macros.html         icons, tag lists, author lists, project cards
   partials/chat.html  the loc ai launcher and panel
-  home.html, cv.html, before-you-scale.html, mtsac-robotics.html,
+  partials/cv-sections.html  CV sections shared by the online CV and the print layout
+  home.html, cv.html, cv-print.html, before-you-scale.html, mtsac-robotics.html,
   team-stats.html, misc.html, note.html, project.html, 404.html
 data/               content: site.json, experience.json, projects.json,
                     research.json, robotics.json, misc.json, files/Henry_Tran.pdf
@@ -34,6 +35,7 @@ api/index.py        Vercel entrypoint
 build_static.py     renders every page to HTML, plus sitemap.xml and robots.txt
 tests/              intent, registry, agent and API tests (the model is mocked)
 tools/og.html       source for static/images/og.jpg
+tools/make_cv_pdf.py  prints /cv/print/ to data/files/Henry_Tran_CV.pdf
 ```
 
 Generated files, never edited by hand: `index.html`, `404.html`, `cv/`, `before-you-scale/`,
@@ -44,7 +46,7 @@ Generated files, never edited by hand: `index.html`, `404.html`, `cv/`, `before-
 | To change | Edit |
 | --- | --- |
 | Name, headline, intro, links, skills | `data/site.json` |
-| Experience timeline | `data/experience.json` |
+| Experience & Research timeline | `data/experience.json` (a research entry takes its finding and contributions from `data/research.json`) |
 | Projects and case studies | `data/projects.json` (add a 960 and 480 px WebP under `static/images/projects/`) |
 | Research paper | `data/research.json` |
 | Robotics pages | `data/robotics.json`, `static/data/skills.json` |
@@ -151,10 +153,17 @@ Safeguards:
 
 ## CV PDF
 
-`data/files/Henry_Tran_CV.pdf` is a printed copy of the CV page, so it does not update by
-itself. After changing the CV and deploying, open the live `/cv/` page, print it to PDF
-(Letter, default margins, no headers or footers), and replace the file. The print
-stylesheet in `static/css/site.css` handles the layout.
+`data/files/Henry_Tran_CV.pdf` is printed from `/cv/print/`, a text-only layout of the CV
+(`templates/cv-print.html`, styled by `static/css/cv-print.css`). It shares its sections
+with the online CV through `templates/partials/cv-sections.html`, so both stay in step,
+but the PDF itself has to be regenerated after the CV changes:
+
+```bash
+python tools/make_cv_pdf.py
+```
+
+The script rebuilds the static pages, serves them locally, and prints the page with
+headless Chrome or Chromium. Set `CHROME` to the browser's path if it is not found.
 
 ## Open Graph image
 

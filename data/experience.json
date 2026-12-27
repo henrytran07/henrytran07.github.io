@@ -1,36 +1,36 @@
 [
   {
     "slug": "ml-research",
-    "link_label": "Read about the research",
+    "anchor": "research",
+    "publication": "before-you-scale",
+    "route": "before-you-scale",
+    "link_label": "Read the research page",
     "timeline": "May 2025 – Jul 2026",
     "start": "2025-05",
     "end": "2026-07",
     "company": "ML Student Research Team",
     "title": "Machine Learning Researcher",
-    "description": "Co-authored <em>Before You Scale: The Cost of Supervision Mismatch in PRM Distillation</em>, accepted to the <strong>COLM 2026 ER Workshop</strong>.",
-    "bullets": [
-      "Built a PRM distillation pipeline training Qwen2.5-1.5B/3B verifiers with LoRA score and score-plus-critique heads on step-level labels from a Gemma-4-26B teacher, evaluated on 6,505 ProcessBench-MATH steps by ROC-AUC/PR-AUC with sequence-cluster bootstrap over 4 seeds.",
-      "Ran fixed-student ablations to trace a failed distillation to label rendering rather than model capacity, recovering 0.61 → 0.74 ROC-AUC at 0.3 GPU-hours versus a ~15 GPU-hour recipe sweep."
-    ],
+    "result_label": "What the team found",
     "tech": [
       "LoRA",
       "Qwen2.5",
       "ProcessBench-MATH",
       "ROC-AUC / PR-AUC"
-    ],
-    "route": "before-you-scale"
+    ]
   },
   {
     "slug": "mtsac-robotics",
+    "route": "robotics",
     "link_label": "See the robotics season",
     "timeline": "Aug 2025 – Jun 2026",
     "start": "2025-08",
     "end": "2026-06",
     "company": "Mt.SAC Robotics Team",
     "title": "Team Lead Programmer",
-    "description": "Placed 13th overall in Skills at the <strong>VEX-U World Championship 2026</strong>.",
+    "result_label": "Team result",
+    "result": "13th in Skills worldwide at the VEX U World Championship 2026, with the highest autonomous skills score in California.",
     "bullets": [
-      "Led an 8-person programming subteam to 13th in Skills worldwide at the VEX U World Championship 2026 and the highest autonomous skills score in California.",
+      "Led the team's 8-person programming subteam.",
       "Built an autonomous navigation system in C++ with two-wheel odometry, IMU heading fusion, and PID controllers with anti-windup and derivative filtering, using the VEX Vision Sensor for goal alignment, earning the Think Award at EZ-Competition.",
       "Built a team website archiving the Push Back season, documenting CAD models, engineering notebooks, and source code."
     ],
@@ -39,7 +39,6 @@
       "VEX V5 SDK",
       "Odometry",
       "PID control"
-    ],
-    "route": "robotics"
+    ]
   }
 ]

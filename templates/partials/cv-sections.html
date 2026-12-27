@@ -1,0 +1,106 @@
+{% from "macros.html" import icon, authors %}
+{% set link_base = link_base | default("") %}
+  <div class="rows">
+    <section class="row" id="education" aria-labelledby="cv-education">
+      <h2 class="row__title" id="cv-education">Education</h2>
+      <ul class="cv-list">
+        {% for school in cv.education %}
+        <li class="cv-item">
+          <span class="cv-item__year">{{ school.graduation_year }}</span>
+          <div>
+            <p class="cv-item__title">{{ school.major }}</p>
+            <p class="cv-item__meta">{{ school.name }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="cv-interest">
+      <h2 class="row__title" id="cv-interest">Interest</h2>
+      <div class="prose">
+        <p>I have a deep passion for <strong>problem solving, optimization, and building systems</strong>, where I turn complex ideas into systems that balance simplicity, autonomy, and usability while remaining intuitive to interact with. <strong>Take a look at my current <a href="{{ link_base }}{{ route('resume') }}">resume</a>.</strong></p>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="cv-publication">
+      <h2 class="row__title" id="cv-publication">Publication</h2>
+      <ul class="cv-list">
+        <li class="cv-item">
+          <span class="cv-item__year">{{ research.year }}</span>
+          <div>
+            <p class="cv-item__title">{{ research.title }}</p>
+            <p class="cv-item__meta paper__authors">{{ authors(research.authors, research.me) }}</p>
+            <p class="cv-item__meta cv-item__meta--mono">{{ research.venue }}</p>
+            <p class="button-row">
+              <a class="text-link text-link--accent" href="{{ research.links[0].href }}" rel="noopener">{{ icon("file") }}Paper</a>
+              <a class="text-link text-link--accent no-print" href="{{ link_base }}{{ route(research.slug) }}">Project page</a>
+            </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="row" aria-labelledby="cv-projects">
+      <h2 class="row__title" id="cv-projects">Projects</h2>
+      <ul class="cv-list">
+        {% for item in cv.projects %}
+        <li class="cv-item">
+          <span class="cv-item__year">{{ item.year }}</span>
+          <div>
+            <p class="cv-item__title">{{ item.name }}</p>
+            <p class="cv-item__meta cv-item__meta--mono">{{ item.skills }}</p>
+            <p class="cv-item__meta">{{ item.author }}</p>
+            <a class="text-link text-link--accent" href="{{ item.link }}" rel="noopener">{{ icon(item.link_icon) }}{{ item.link_label }}<span class="visually-hidden">: {{ item.name }}</span></a>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="row" id="coursework" aria-labelledby="cv-coursework">
+      <h2 class="row__title" id="cv-coursework">Coursework</h2>
+      <div class="row__body">
+        {% for term in cv.coursework.terms %}
+        <section class="term" aria-labelledby="term-{{ slugify(term.term) }}">
+          <h3 class="term__title" id="term-{{ slugify(term.term) }}">{{ term.term }}<span>{{ term.school }}</span></h3>
+          <ul class="course-list">
+            {% for course in term.courses %}
+            <li class="course">
+              <span class="course__code">{{ course.code }}</span>
+              <div>
+                <p class="course__title">{{ course.title }}</p>
+                <p class="course__category">{{ course.category }}</p>
+                <p class="course__topics">{{ course.topics | join(", ") }}</p>
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endfor %}
+        <section class="term" aria-labelledby="term-earlier">
+          <h3 class="term__title" id="term-earlier">Earlier coursework</h3>
+          <dl class="spec">
+            {% for group in cv.coursework.earlier %}
+            <div class="spec__row">
+              <dt>{{ group.name }}</dt>
+              <dd>{{ group.courses | join(", ") }}</dd>
+            </div>
+            {% endfor %}
+          </dl>
+        </section>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="cv-skills">
+      <h2 class="row__title" id="cv-skills">Skills</h2>
+      <dl class="spec">
+        {% for group in cv.skills %}
+        <div class="spec__row">
+          <dt>{{ group.name }}</dt>
+          <dd>{{ group.skill_name | join(", ") }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+    </section>
+  </div>

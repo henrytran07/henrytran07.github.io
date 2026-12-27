@@ -8,16 +8,17 @@ ACTION_KINDS = {
     "open_publication": ("publication",),
 }
 CARD_ONLY_KINDS = ("file", "external")
-NAV = ["home", "about", "experience", "research", "projects", "cv", "contact"]
+NAV = ["home", "about", "experience", "projects", "cv", "contact"]
 PUBLIC_FIELDS = ("id", "kind", "path", "section", "href", "label", "description", "external")
 
 
-def entry(id, kind, label, path="", section="", url="", description="", confirm="", aliases=()):
+def entry(id, kind, label, path="", section="", url="", description="", confirm="", aliases=(), nav_label=""):
     href = url or (f"{path}#{section}" if section else path)
     return {
         "id": id,
         "kind": kind,
         "label": label,
+        "nav_label": nav_label or label,
         "path": path,
         "section": section,
         "href": href,
@@ -38,14 +39,16 @@ def build(site, projects, research, notes):
               description="Who Henry is, education and interests",
               confirm="Taking you to the About section.",
               aliases=["about", "about section", "about henry", "about him", "about me", "bio", "biography"]),
-        entry("experience", "section", "Experience", path="/", section="experience",
+        entry("experience", "section", "Experience & Research", path="/", section="experience", nav_label="Experience",
               description="Research and robotics roles, most recent first",
-              confirm="Taking you to the Experience section.",
-              aliases=["experience", "experience section", "work experience", "experiences", "timeline", "work history"]),
+              confirm="Taking you to Henry's experience and research.",
+              aliases=["experience", "experience section", "work experience", "experiences", "timeline", "work history",
+                       "experience and research", "experience research", "experience and research section"]),
         entry("research", "section", "Research", path="/", section="research",
-              description="Publications and Henry's contributions",
-              confirm="Taking you to the Research section.",
-              aliases=["research", "research section", "publications", "papers", "publication section"]),
+              description="Henry's research entry under Experience & Research",
+              confirm="Taking you to Henry's research.",
+              aliases=["research", "research section", "research experience", "research entry", "research work",
+                       "publications", "papers", "publication section"]),
         entry("projects", "section", "Projects", path="/", section="projects",
               description="Project cards with case studies and code",
               confirm="Taking you to Henry's projects.",

@@ -26,6 +26,7 @@ def sitemap(listing, site_url):
         f"  <url><loc>{site_url}{page['path']}</loc><lastmod>{today}</lastmod>"
         f"<priority>{page['priority']}</priority></url>"
         for page in listing
+        if not page.get("noindex")
     )
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'

@@ -142,6 +142,17 @@ def team_stats(our_team):
     }
 
 
+def load_experience(research):
+    """Research roles take their finding and contributions from data/research.json."""
+    entries = load("data/experience.json")
+    for entry in entries:
+        entry["paper"] = research if entry.get("publication") == research["slug"] else None
+        if entry["paper"]:
+            entry["result"] = research["summary"]
+            entry["bullets"] = research["contributions"]
+    return entries
+
+
 @lru_cache(maxsize=1)
 def content():
     site = load("data/site.json")
@@ -161,7 +172,7 @@ def content():
         "routes": registry,
         "public_routes": route_registry.public(registry),
         "nav": route_registry.NAV,
-        "experience": load("data/experience.json"),
+        "experience": load_experience(research),
         "projects": projects,
         "project_categories": categories,
         "show_project_filters": len(projects) >= PROJECT_FILTER_MIN,
@@ -207,7 +218,7 @@ def pages():
         {
             "id": research["slug"],
             "template": "before-you-scale.html",
-            "key": "research",
+            "key": "experience",
             "title": f"{research['short_title']} | Henry Tran",
             "description": f"{research['title']}. Accepted to the {research['venue']}.",
             "og_type": "article",
@@ -261,6 +272,15 @@ def pages():
         })
     for page in listing:
         page["path"] = registry[page["id"]]["path"]
+    listing.append({
+        "id": "",
+        "path": "/cv/print/",
+        "template": "cv-print.html",
+        "key": "cv",
+        "title": "Henry Tran CV",
+        "description": "Print layout of Henry Tran's CV.",
+        "noindex": True,
+    })
     return listing
 
 
