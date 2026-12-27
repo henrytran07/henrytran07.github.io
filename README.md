@@ -149,6 +149,13 @@ Safeguards:
   server instance. The counters live in memory, so they reset when Vercel starts a new
   instance. For a hard limit, back them with a shared store such as Upstash Redis.
 
+## CV PDF
+
+`data/files/Henry_Tran_CV.pdf` is a printed copy of the CV page, so it does not update by
+itself. After changing the CV and deploying, open the live `/cv/` page, print it to PDF
+(Letter, default margins, no headers or footers), and replace the file. The print
+stylesheet in `static/css/site.css` handles the layout.
+
 ## Open Graph image
 
 Serve the repository root (`python -m http.server 8000`), open `/tools/og.html` at

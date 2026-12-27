@@ -193,7 +193,7 @@ def pages():
             "template": "home.html",
             "key": "home",
             "title": f"Henry Tran | {headline}",
-            "description": "Henry Tran is an aspiring software engineer studying electrical engineering at UCLA, with work in machine learning, intelligent systems, and robotics.",
+            "description": "Henry Tran is an electrical engineering student at UCLA looking for software engineering, machine learning, and hardware internships.",
             "priority": "1.0",
         },
         {

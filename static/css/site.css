@@ -1969,7 +1969,10 @@ td {
   margin-top: var(--space-3);
 }
 
-.cv-head .button {
+.cv-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
   margin-left: auto;
 }
 
@@ -2023,8 +2026,9 @@ td {
   margin-top: var(--space-2);
 }
 
-@media (max-width: 36rem) {
-  .cv-head .button {
+@media (max-width: 48rem) {
+  .cv-head__actions {
+    width: 100%;
     margin-left: 0;
   }
 }
@@ -2790,16 +2794,123 @@ pre code {
   }
 
   body {
-    font-size: 10.5pt;
+    font-size: 9.5pt;
+    line-height: 1.45;
   }
 
   .page {
     padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .wrap {
+    padding-inline: 0;
+  }
+
+  .page__header {
+    padding-bottom: 0.9rem;
   }
 
   .row {
-    padding-block: 1rem;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.5rem 1.25rem;
+    padding-block: 0.75rem;
+  }
+
+  .row__title {
+    font-size: 11pt;
+  }
+
+  .row__body > * + * {
+    margin-top: 0.6rem;
+  }
+
+  .cv-item,
+  .course,
+  .spec__row,
+  .term__title {
     break-inside: avoid;
+    break-after: auto;
+  }
+
+  .row__title,
+  .term__title {
+    break-after: avoid;
+  }
+
+  .cv-head {
+    gap: 1rem;
+  }
+
+  .cv-head__photo {
+    width: 4.25rem;
+    height: 4.25rem;
+    border-radius: 10px;
+  }
+
+  .cv-head__name {
+    font-size: 21pt;
+  }
+
+  .cv-head__links {
+    margin-top: 0.3rem;
+  }
+
+  .cv-item {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-block: 0.45rem;
+  }
+
+  .cv-item__title,
+  .term__title {
+    font-size: 10.5pt;
+  }
+
+  .cv-item__meta {
+    margin-top: 0.05rem;
+    font-size: 9.5pt;
+  }
+
+  .cv-item__meta--mono,
+  .course__category {
+    font-size: 8.5pt;
+  }
+
+  .cv-item .text-link,
+  .cv-item .button-row {
+    margin-top: 0.15rem;
+    font-size: 9pt;
+  }
+
+  .course {
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-block: 0.4rem;
+  }
+
+  .course__topics {
+    margin-top: 0.1rem;
+    font-size: 9pt;
+  }
+
+  .term__title {
+    margin-bottom: 0.4rem;
+  }
+
+  .term + .term {
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+  }
+
+  .spec__row {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    padding-block: 0.4rem;
+  }
+
+  .credit {
+    margin-top: 0.75rem;
+    font-size: 8.5pt;
   }
 
   .reveal-pending {

@@ -6,9 +6,15 @@
     "Software Engineering",
     "Machine Learning"
   ],
-  "intro": "My name is Henry Tran, and I'm an aspiring software engineer pursuing a degree in Electrical Engineering at UCLA. I'm passionate about machine learning, intelligent systems, and building software that bridges the gap between hardware and real-world applications.",
+  "intro": "My name is Henry Tran, and I'm an electrical engineering student at UCLA. I'm looking for internships in software engineering, machine learning, and hardware. The research, robotics work, and projects below show what I've built in each.",
+  "seeking": [
+    "Software engineering internship",
+    "Machine learning internship",
+    "Hardware internship"
+  ],
   "email": "henrytran07@ucla.edu",
   "resume": "/data/files/Henry_Tran.pdf",
+  "cv_pdf": "/data/files/Henry_Tran_CV.pdf",
   "links": {
     "github": "https://github.com/henrytran07",
     "linkedin": "https://www.linkedin.com/in/henry-tran-8b6025314/"
