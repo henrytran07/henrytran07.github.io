@@ -1,4 +1,5 @@
-"""Builds the chatbot's PROFILE from the same JSON files that render the site."""
+"""loc ai's knowledge base: verified public facts, assembled from the same JSON files
+that render the site. Nothing here is written by hand, so the two cannot drift apart."""
 
 import re
 from functools import lru_cache
@@ -10,78 +11,204 @@ def plain(text):
     return re.sub(r"<[^>]+>", "", text)
 
 
+def get_coursework():
+    coursework = content()["cv"]["coursework"]
+    return {
+        "note": "Courses Henry has completed. Grades and GPA are not published.",
+        "terms": [
+            {
+                "term": term["term"],
+                "school": term["school"],
+                "courses": [
+                    {
+                        "code": course["code"],
+                        "title": course["title"],
+                        "area": course["category"],
+                        "topics": course["topics"],
+                    }
+                    for course in term["courses"]
+                ],
+            }
+            for term in coursework["terms"]
+        ],
+        "earlier_coursework": {group["name"]: group["courses"] for group in coursework["earlier"]},
+    }
+
+
+def get_skills():
+    data = content()
+    skills = {group["name"]: group["items"] for group in data["site"]["skills"]}
+    spoken = next((group for group in data["cv"]["skills"] if group["name"] == "Languages"), None)
+    if spoken:
+        skills["Spoken languages"] = spoken["skill_name"]
+    return skills
+
+
+def get_experience():
+    data = content()
+    return {
+        "roles": [
+            {
+                "title": job["title"],
+                "organization": job["company"],
+                "dates": job["timeline"],
+                "summary": plain(job["description"]),
+                "details": job["bullets"],
+                "technologies": job["tech"],
+            }
+            for job in data["experience"]
+        ],
+        "robotics_in_his_words": data["robotics"]["role"],
+    }
+
+
+def get_projects(project_id=None):
+    projects = content()["projects"]
+    selected = [project for project in projects if project["slug"] == project_id] or projects
+    return {
+        "projects": [
+            {
+                "id": project["slug"],
+                "name": project["name"],
+                "date": project["date"],
+                "categories": project["categories"],
+                "summary": project["description"],
+                "stack": project["skills"],
+                "team": project["team"],
+                "role": project.get("role", "Solo project"),
+                "approach": project["case_study"]["approach"],
+                "implementation": project["case_study"]["implementation"],
+                "challenges": project["case_study"]["challenges"],
+                "results": project["case_study"]["results"],
+                "has_live_demo": bool(project.get("demo")),
+            }
+            for project in selected
+        ],
+        "other_cv_entries": [
+            {"name": item["name"], "year": item["year"], "skills": item["skills"]}
+            for item in content()["cv"]["projects"]
+        ] if not project_id else [],
+    }
+
+
+def get_research():
+    research = content()["research"]
+    return {
+        "id": research["slug"],
+        "title": research["title"],
+        "status": f"{research['status']} to the {research['venue']}, {research['venue_location']}",
+        "authors": research["authors"],
+        "summary": research["summary"],
+        "henrys_contributions": research["contributions"],
+        "in_his_words": {section["title"]: section["body"] for section in research["sections"]},
+    }
+
+
+DATA_TOOLS = {
+    "get_coursework": get_coursework,
+    "get_skills": get_skills,
+    "get_experience": get_experience,
+    "get_projects": get_projects,
+    "get_research": get_research,
+}
+
+
 @lru_cache(maxsize=1)
-def profile():
+def facts():
     data = content()
     site = data["site"]
+    return {
+        "personal": {
+            "name": site["name"],
+            "tagline": site["headline"],
+            "introduction": site["intro"],
+            "year": "Third Year at UCLA, B.S. Electrical Engineering",
+            "interests": site["about"]["focus"],
+            "outside_of_engineering": site["about"]["personal"],
+        },
+        "education": data["cv"]["education"],
+        "coursework": get_coursework(),
+        "research": get_research(),
+        "experience": get_experience(),
+        "skills": get_skills(),
+        "projects": get_projects(),
+        "contact": {
+            "email": site["email"],
+            "github": site["links"]["github"],
+            "linkedin": site["links"]["linkedin"],
+            "website": site["url"],
+        },
+        "destinations": [
+            {"id": item["id"], "kind": item["kind"], "label": item["label"], "about": item["description"]}
+            for item in data["routes"].values()
+        ],
+    }
+
+
+def is_scalar(value):
+    return isinstance(value, (str, int, float, bool)) or value is None
+
+
+def lines(value, indent=0):
+    pad = "  " * indent
+    out = []
+    if isinstance(value, dict):
+        for key, item in value.items():
+            label = str(key).replace("_", " ")
+            if is_scalar(item):
+                out.append(f"{pad}{label}: {item}")
+            elif isinstance(item, list) and all(is_scalar(entry) for entry in item):
+                out.append(f"{pad}{label}: {', '.join(str(entry) for entry in item)}")
+            else:
+                out.append(f"{pad}{label}:")
+                out += lines(item, indent + 1)
+    elif isinstance(value, list):
+        for item in value:
+            if is_scalar(item):
+                out.append(f"{pad}- {item}")
+                continue
+            block = lines(item, indent + 1)
+            if block:
+                block[0] = f"{pad}- {block[0].strip()}"
+            out += block
+    return out
+
+
+def render(value):
+    return "\n".join(lines(value))
+
+
+@lru_cache(maxsize=1)
+def compact_profile():
+    """Short profile that always sits in the prompt. Detail comes from the data tools."""
+    data = facts()
+    person = data["personal"]
     research = data["research"]
-    robotics = data["robotics"]
-    cv = data["cv"]
-    lines = [
-        f"Name: {site['name']}",
-        "School: Third Year at UCLA, B.S. Electrical Engineering",
-        "Interests: " + ", ".join(item.lower() for item in site["about"]["focus"]),
-        f"Outside of engineering: {site['about']['personal']}",
-        f"Email: {site['email']}",
-        f"Portfolio: {site['url']}",
-        f"CV: {site['url']}/cv/",
-        f"Resume PDF: {site['url']}{site['resume']}",
-        f"GitHub: {site['links']['github']}",
-        f"LinkedIn: {site['links']['linkedin']}",
-        "",
-        "EDUCATION",
+    out = [
+        f"Name: {person['name']}",
+        f"Tagline: {' / '.join(person['tagline'])}",
+        f"School: {person['year']}",
+        f"Introduction (his words): {person['introduction']}",
+        f"Interests: {', '.join(person['interests'])}",
+        f"Outside of engineering: {person['outside_of_engineering']}",
+        "Education: " + "; ".join(f"{s['major']}, {s['name']} ({s['graduation_year']})" for s in data["education"]),
+        "Latest coursework: " + "; ".join(
+            f"{term['term']} at {term['school']}: " + ", ".join(f"{c['code']} {c['title']}" for c in term["courses"])
+            for term in data["coursework"]["terms"]
+        ),
+        "Experience: " + "; ".join(
+            f"{role['title']}, {role['organization']} ({role['dates']})" for role in data["experience"]["roles"]
+        ),
+        f"Research paper: {research['title']}. {research['status']}. Authors: {', '.join(research['authors'])}.",
+        "Projects: " + "; ".join(f"{p['name']} ({', '.join(p['categories'])})" for p in data["projects"]["projects"]),
+        f"Contact: {data['contact']['email']}",
     ]
-    for school in cv["education"]:
-        lines.append(f"- {school['major']}, {school['name']} (class of {school['graduation_year']})")
-    for group in cv["coursework"]:
-        lines.append(f"- Coursework, {group['name']}: {', '.join(group['courses'])}")
+    return "\n".join(out)
 
-    lines += ["", "EXPERIENCE"]
-    for job in data["experience"]:
-        lines.append(f"- {job['title']}, {job['company']} ({job['timeline']}). {plain(job['description'])}")
-        lines += [f"  - {bullet}" for bullet in job["bullets"]]
 
-    lines += [
-        "",
-        "RESEARCH PAPER",
-        f"Title: {research['title']}",
-        f"Venue: {research['status']} to the {research['venue']}, {research['venue_location']}",
-        f"Authors: {', '.join(research['authors'])}",
-        f"Summary: {research['summary']}",
-        f"Project page: {site['url']}/{research['slug']}/",
-    ]
-    lines += [f"{link['label']}: {link['href']}" for link in research["links"]]
-    for section in research["sections"]:
-        lines.append(f"{section['title']} (in Henry's words): {' '.join(section['body'])}")
-
-    lines += [
-        "",
-        "ROBOTICS",
-        f"About the team: {robotics['about']}",
-        f"Henry's role (in his words): {robotics['role']}",
-        f"Team page: {site['url']}/mtsac-robotics/",
-    ]
-
-    lines += ["", "PROJECTS"]
-    for project in data["projects"]:
-        study = project["case_study"]
-        lines.append(f"- {project['name']} ({project['date']}): {project['description']}")
-        lines.append(f"  Stack: {', '.join(project['skills'])}")
-        lines.append(f"  Team: {', '.join(project['team'])}")
-        if project.get("role"):
-            lines.append(f"  Henry's role: {project['role']}")
-        lines.append(f"  Approach: {' '.join(study['approach'])}")
-        lines.append(f"  Results: {' '.join(study['results'])}")
-        lines.append(f"  Code: {project['link']}")
-        if project.get("demo"):
-            lines.append(f"  Live demo: {project['demo']}")
-        lines.append(f"  Case study: {site['url']}{project['path']}")
-    for item in cv["projects"]:
-        lines.append(f"- CV entry ({item['year']}): {item['name']}. Skills: {item['skills']}. {item['link']}")
-
-    lines += ["", "SKILLS"]
-    lines += [f"- {group['name']}: {', '.join(group['items'])}" for group in site["skills"]]
-    spoken = next((group for group in cv["skills"] if group["name"] == "Languages"), None)
-    if spoken:
-        lines.append(f"- Spoken languages: {', '.join(spoken['skill_name'])}")
-    return "\n".join(lines)
+@lru_cache(maxsize=1)
+def full_profile():
+    """Everything, as text. Used when tool calling is unavailable."""
+    data = dict(facts())
+    data.pop("destinations")
+    return render(data)

@@ -50,20 +50,20 @@
     {% block structured_data %}{% endblock %}
   </head>
 
-  <body>
+  <body data-page="{{ page.id }}">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="nav">
       <nav class="nav__bar" aria-label="Main">
-        <a class="nav__brand" href="{{ '#top' if home else '/' }}">{{ site.name }}</a>
+        <a class="nav__brand" href="{{ '#top' if home else route('home') }}">{{ site.name }}</a>
         <ul class="nav__list" id="nav-list">
-          {% for item in nav %}
-          {% set href = item.href if item.href else (('' if home else '/') ~ '#' ~ item.anchor) %}
-          {% if item.key == "home" and not home %}{% set href = "/" %}{% endif %}
+          {% for id in nav %}
+          {% set destination = routes[id] %}
+          {% set anchor = destination.section or ("top" if id == "home" else "") %}
           <li>
-            <a class="nav__link" href="{{ href }}"
-               {%- if item.anchor %} data-spy="{{ item.anchor }}"{% endif %}
-               {%- if not home and item.key == page.key %} aria-current="page"{% endif %}>{{ item.label }}</a>
+            <a class="nav__link" href="{{ ('#' ~ anchor) if home and anchor else destination.href }}"
+               {%- if anchor %} data-spy="{{ anchor }}"{% endif %}
+               {%- if not home and id == page.key %} aria-current="page"{% endif %}>{{ destination.label }}</a>
           </li>
           {% endfor %}
         </ul>
@@ -86,9 +86,9 @@
       <div class="wrap footer__inner">
         <p>&copy; 2026 {{ site.name }}</p>
         <ul class="footer__links">
-          <li><a href="/cv/">CV</a></li>
-          <li><a href="/misc/">Misc</a></li>
-          <li><a href="{{ site.resume }}">Resume (PDF)</a></li>
+          <li><a href="{{ route('cv') }}">CV</a></li>
+          <li><a href="{{ route('misc') }}">Misc</a></li>
+          <li><a href="{{ route('resume') }}">Resume (PDF)</a></li>
           <li><a href="{{ site.links.github }}" rel="noopener">GitHub</a></li>
           <li><a href="{{ site.links.linkedin }}" rel="noopener">LinkedIn</a></li>
         </ul>

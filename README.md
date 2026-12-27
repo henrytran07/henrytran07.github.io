@@ -23,13 +23,16 @@ static/images/      optimized WebP images and the Open Graph image
 static/data/        skills.json, the VEX-U Skills leaderboard
 
 app/site.py         loads content, lists pages, renders templates
+app/routes.py       the route registry: every page, section, project, file and link
 app/main.py         FastAPI app: page routes, static mounts, CORS, 404
-app/chat.py         /api/chat (Groq), origin check, rate limiting
-app/knowledge.py    builds the chatbot's PROFILE from data/ and cv_doc/
-app/schemas.py      request models and size limits
+app/chat.py         /api/chat: origin check, rate limiting, hands off to the agent
+app/intent.py       deterministic handling of plain navigation requests
+app/agent.py        Groq tool-calling loop, action validation, fallbacks
+app/knowledge.py    loc ai's knowledge base, built from data/ and cv_doc/
+app/schemas.py      request and response models, size limits
 api/index.py        Vercel entrypoint
 build_static.py     renders every page to HTML, plus sitemap.xml and robots.txt
-tests/test_api.py   API and page tests (the model is mocked)
+tests/              intent, registry, agent and API tests (the model is mocked)
 tools/og.html       source for static/images/og.jpg
 ```
 
@@ -45,14 +48,16 @@ Generated files, never edited by hand: `index.html`, `404.html`, `cv/`, `before-
 | Projects and case studies | `data/projects.json` (add a 960 and 480 px WebP under `static/images/projects/`) |
 | Research paper | `data/research.json` |
 | Robotics pages | `data/robotics.json`, `static/data/skills.json` |
-| CV | `cv_doc/*.json` |
+| CV | `cv_doc/*.json` (`meta.json` holds the last-updated date) |
+| Coursework | `cv_doc/coursework.json`: add a new object at the top of `terms` each quarter |
+| Destinations and their aliases | `app/routes.py`; project aliases live in `data/projects.json` |
 | Misc interests and photos | `data/misc.json` (each interest takes a `photos` list of `src`, `width`, `height`, `alt`) |
 | Notes | add `misc/<topic>/<name>.md` |
 
 Category filters appear above the project grid once there are five or more projects
 (`PROJECT_FILTER_MIN` in `app/site.py`).
 
-The chatbot reads the same files, so its answers stay in step with the site.
+loc ai reads the same files, so its answers stay in step with the site.
 
 Then regenerate the static pages:
 
@@ -87,6 +92,9 @@ pip install httpx
 python -m unittest discover tests
 ```
 
+The tests never call Groq. To run the app against a stand-in model, point `GROQ_API_URL`
+at it before starting the server.
+
 ## Deploying
 
 **GitHub Pages** serves the repository root. Run `python build_static.py`, commit the
@@ -104,6 +112,33 @@ as they are.
 On `github.io` the chat widget calls `https://henrytran07-github-io.vercel.app/api/chat`;
 everywhere else it calls the current origin. To override, set `API_BASE` in
 `build_static.py`.
+
+## How loc ai acts on the site
+
+Every place loc ai may send a visitor is an entry in the route registry (`app/routes.py`).
+Templates link through it with `route('cv')`, the chat widget receives a copy of it in each
+page, and the model's tools take their allowed values from it. Nothing navigates by URL.
+
+1. **Plain navigation requests** ("take me to the CV", "back home") are resolved in
+   `app/intent.py` by matching registry aliases. No model call is made.
+2. **Everything else** goes to the Groq model with tools: `navigate_to`, `scroll_to`,
+   `open_project`, `open_publication`, `show_link`, and the data tools `get_coursework`,
+   `get_skills`, `get_experience`, `get_projects`, `get_research`. Tool arguments are enums
+   of registry ids, and the server validates them again before using them.
+3. **The reply** is structured: `{"message", "action": {"type", "target"}, "cards", "suggestions"}`.
+   `reply` repeats `message` for older clients. Targets are registry ids, never URLs.
+4. **The widget** checks the action type and target against its copy of the registry,
+   takes the address from the registry, and only then scrolls or navigates.
+
+Safeguards:
+
+- The resume PDF and outside links are only ever offered as cards the visitor clicks.
+- If the model proposes navigation but the visitor only asked a question, the action is
+  downgraded to a card.
+- If Groq rejects a tool call, the server recovers it when it names a declared tool, and
+  otherwise answers without tools from the full knowledge base.
+- The conversation is kept in `sessionStorage` so it survives page changes and is gone
+  when the tab closes or the visitor clears it.
 
 ## Chatbot limits
 

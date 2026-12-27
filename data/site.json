@@ -1,8 +1,12 @@
 {
   "url": "https://henrytran07.github.io",
   "name": "Henry Tran",
-  "headline": ["Electrical Engineering @ UCLA", "Machine Learning & Software Engineering"],
-  "intro": "I'm an electrical engineering student at UCLA who builds intelligent systems: machine learning research on distilling feedback into lightweight models, autonomous routines for competition robots, and the software that ties them together.",
+  "headline": [
+    "Electrical Engineering @ UCLA",
+    "Software Engineering",
+    "Machine Learning"
+  ],
+  "intro": "My name is Henry Tran, and I'm an aspiring software engineer pursuing a degree in Electrical Engineering at UCLA. I'm passionate about machine learning, intelligent systems, and building software that bridges the gap between hardware and real-world applications.",
   "email": "henrytran07@ucla.edu",
   "resume": "/data/files/Henry_Tran.pdf",
   "links": {
@@ -10,47 +14,101 @@
     "linkedin": "https://www.linkedin.com/in/henry-tran-8b6025314/"
   },
   "title_block": [
-    ["Program", "B.S. Electrical Engineering"],
-    ["School", "UCLA"],
-    ["Graduating", "2028"]
+    [
+      "Program",
+      "B.S. Electrical Engineering"
+    ],
+    [
+      "School",
+      "UCLA"
+    ],
+    [
+      "Graduating",
+      "2028"
+    ]
   ],
   "recent": [
     {
       "year": "2026",
       "text": "Paper accepted to the COLM 2026 ER Workshop",
-      "href": "/before-you-scale/"
+      "route": "before-you-scale"
     },
     {
       "year": "2026",
       "text": "13th in Skills at the VEX U World Championship",
-      "href": "/mtsac-robotics/"
+      "route": "robotics"
     }
   ],
   "about": {
-    "lead": "I have a deep passion for problem solving, optimization, and building systems, where I turn complex ideas into systems that balance simplicity, autonomy, and usability while remaining intuitive to interact with.",
-    "focus": ["Electrical engineering", "Machine learning", "Artificial intelligence", "Robotics"],
-    "personal": "I enjoy working out, exploring matcha spots and traveling."
+    "lead": "What draws me in is problem solving, optimization, and building systems: turning complex ideas into systems that balance simplicity, autonomy, and usability while remaining intuitive to interact with.",
+    "focus": [
+      "Electrical engineering",
+      "Machine learning",
+      "Artificial intelligence",
+      "Robotics"
+    ],
+    "personal": "I enjoy working out, exploring matcha spots and traveling.",
+    "body": "So far that has meant machine learning research on distilling feedback into lightweight models, autonomous routines for competition robots, and the projects in my repositories."
   },
   "skills": [
     {
       "name": "Programming languages",
-      "items": ["Python", "C++", "JavaScript", "HTML", "CSS", "SQL"]
+      "items": [
+        "Python",
+        "C++",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "SQL"
+      ]
     },
     {
       "name": "Machine learning and AI",
-      "items": ["PyTorch", "TensorFlow", "Keras", "Hugging Face Transformers", "scikit-learn", "pandas", "NumPy", "Neural networks", "Large language models", "Classification", "K-means clustering", "Linear regression", "Data visualization"]
+      "items": [
+        "PyTorch",
+        "TensorFlow",
+        "Keras",
+        "Hugging Face Transformers",
+        "scikit-learn",
+        "pandas",
+        "NumPy",
+        "Neural networks",
+        "Large language models",
+        "Classification",
+        "K-means clustering",
+        "Linear regression",
+        "Data visualization"
+      ]
     },
     {
       "name": "Software engineering",
-      "items": ["FastAPI", "React.js", "Object-oriented programming", "Data structures and algorithms"]
+      "items": [
+        "FastAPI",
+        "React.js",
+        "Object-oriented programming",
+        "Data structures and algorithms"
+      ]
     },
     {
       "name": "Embedded systems and robotics",
-      "items": ["VEX V5 SDK", "CircuitPython", "PID control", "Odometry", "IMU heading fusion", "Vision sensor alignment"]
+      "items": [
+        "VEX V5 SDK",
+        "CircuitPython",
+        "PID control",
+        "Odometry",
+        "IMU heading fusion",
+        "Vision sensor alignment"
+      ]
     },
     {
       "name": "Development tools",
-      "items": ["Git", "GitHub", "Jupyter Notebook", "Visual Studio Code", "Arduino IDE"]
+      "items": [
+        "Git",
+        "GitHub",
+        "Jupyter Notebook",
+        "Visual Studio Code",
+        "Arduino IDE"
+      ]
     }
   ]
 }

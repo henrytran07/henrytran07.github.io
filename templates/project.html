@@ -12,7 +12,7 @@
 {% block content %}
 <article class="page wrap">
   <header class="page__header">
-    <a class="text-link page__back" href="/#projects">{{ icon("back") }}Projects</a>
+    <a class="text-link page__back" href="{{ route('projects') }}">{{ icon("back") }}Projects</a>
     <p class="page__eyebrow"><span>{{ project.categories | join(", ") }}</span><span>{{ project.date }}</span></p>
     <h1 class="page__title page__title--long">{{ project.name }}</h1>
     <p class="page__deck">{{ project.description }}</p>
@@ -71,7 +71,7 @@
 
   <nav class="more" aria-label="Other projects">
     {% for other in projects if other.slug != project.slug %}
-    <a href="{{ other.path }}"><span>{{ other.categories | join(", ") }}</span><strong>{{ other.name }}</strong></a>
+    <a href="{{ route(other.slug) }}"><span>{{ other.categories | join(", ") }}</span><strong>{{ other.name }}</strong></a>
     {% endfor %}
   </nav>
 </article>

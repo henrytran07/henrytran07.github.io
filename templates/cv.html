@@ -13,7 +13,7 @@
         <a class="text-link" href="{{ site.url }}/">{{ icon("globe") }}henrytran07.github.io</a>
       </p>
     </div>
-    <a class="button button--primary no-print" href="{{ site.resume }}">{{ icon("download") }}Resume (PDF)</a>
+    <a class="button button--primary no-print" href="{{ route('resume') }}">{{ icon("download") }}Resume (PDF)</a>
   </header>
 
   <div class="rows">
@@ -35,7 +35,7 @@
     <section class="row" aria-labelledby="cv-interest">
       <h2 class="row__title" id="cv-interest">Interest</h2>
       <div class="prose">
-        <p>I have a deep passion for <strong>problem solving, optimization, and building systems</strong>, where I turn complex ideas into systems that balance simplicity, autonomy, and usability while remaining intuitive to interact with. <strong>Take a look at my current <a href="{{ site.resume }}">resume</a>.</strong></p>
+        <p>I have a deep passion for <strong>problem solving, optimization, and building systems</strong>, where I turn complex ideas into systems that balance simplicity, autonomy, and usability while remaining intuitive to interact with. <strong>Take a look at my current <a href="{{ route('resume') }}">resume</a>.</strong></p>
       </div>
     </section>
 
@@ -50,7 +50,7 @@
             <p class="cv-item__meta cv-item__meta--mono">{{ research.venue }}</p>
             <p class="button-row">
               <a class="text-link text-link--accent" href="{{ research.links[0].href }}" rel="noopener">{{ icon("file") }}Paper</a>
-              <a class="text-link text-link--accent no-print" href="/{{ research.slug }}/">Project page</a>
+              <a class="text-link text-link--accent no-print" href="{{ route(research.slug) }}">Project page</a>
             </p>
           </div>
         </li>
@@ -74,16 +74,38 @@
       </ul>
     </section>
 
-    <section class="row" aria-labelledby="cv-coursework">
+    <section class="row" id="coursework" aria-labelledby="cv-coursework">
       <h2 class="row__title" id="cv-coursework">Coursework</h2>
-      <dl class="spec">
-        {% for group in cv.coursework %}
-        <div class="spec__row">
-          <dt>{{ group.name }}</dt>
-          <dd>{{ group.courses | join(", ") }}</dd>
-        </div>
+      <div class="row__body">
+        {% for term in cv.coursework.terms %}
+        <section class="term" aria-labelledby="term-{{ slugify(term.term) }}">
+          <h3 class="term__title" id="term-{{ slugify(term.term) }}">{{ term.term }}<span>{{ term.school }}</span></h3>
+          <ul class="course-list">
+            {% for course in term.courses %}
+            <li class="course">
+              <span class="course__code">{{ course.code }}</span>
+              <div>
+                <p class="course__title">{{ course.title }}</p>
+                <p class="course__category">{{ course.category }}</p>
+                <p class="course__topics">{{ course.topics | join(", ") }}</p>
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
         {% endfor %}
-      </dl>
+        <section class="term" aria-labelledby="term-earlier">
+          <h3 class="term__title" id="term-earlier">Earlier coursework</h3>
+          <dl class="spec">
+            {% for group in cv.coursework.earlier %}
+            <div class="spec__row">
+              <dt>{{ group.name }}</dt>
+              <dd>{{ group.courses | join(", ") }}</dd>
+            </div>
+            {% endfor %}
+          </dl>
+        </section>
+      </div>
     </section>
 
     <section class="row" aria-labelledby="cv-skills">

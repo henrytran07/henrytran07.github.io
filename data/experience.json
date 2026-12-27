@@ -1,7 +1,6 @@
 [
   {
     "slug": "ml-research",
-    "link_page": "/before-you-scale/",
     "link_label": "Read about the research",
     "timeline": "May 2025 – Jul 2026",
     "start": "2025-05",
@@ -13,11 +12,16 @@
       "Built a PRM distillation pipeline training Qwen2.5-1.5B/3B verifiers with LoRA score and score-plus-critique heads on step-level labels from a Gemma-4-26B teacher, evaluated on 6,505 ProcessBench-MATH steps by ROC-AUC/PR-AUC with sequence-cluster bootstrap over 4 seeds.",
       "Ran fixed-student ablations to trace a failed distillation to label rendering rather than model capacity, recovering 0.61 → 0.74 ROC-AUC at 0.3 GPU-hours versus a ~15 GPU-hour recipe sweep."
     ],
-    "tech": ["LoRA", "Qwen2.5", "ProcessBench-MATH", "ROC-AUC / PR-AUC"]
+    "tech": [
+      "LoRA",
+      "Qwen2.5",
+      "ProcessBench-MATH",
+      "ROC-AUC / PR-AUC"
+    ],
+    "route": "before-you-scale"
   },
   {
     "slug": "mtsac-robotics",
-    "link_page": "/mtsac-robotics/",
     "link_label": "See the robotics season",
     "timeline": "Aug 2025 – Jun 2026",
     "start": "2025-08",
@@ -30,6 +34,12 @@
       "Built an autonomous navigation system in C++ with two-wheel odometry, IMU heading fusion, and PID controllers with anti-windup and derivative filtering, using the VEX Vision Sensor for goal alignment, earning the Think Award at EZ-Competition.",
       "Built a team website archiving the Push Back season, documenting CAD models, engineering notebooks, and source code."
     ],
-    "tech": ["C++", "VEX V5 SDK", "Odometry", "PID control"]
+    "tech": [
+      "C++",
+      "VEX V5 SDK",
+      "Odometry",
+      "PID control"
+    ],
+    "route": "robotics"
   }
 ]

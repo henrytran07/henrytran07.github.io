@@ -20,7 +20,7 @@
 {% block content %}
 <article class="page wrap">
   <header class="page__header">
-    <a class="text-link page__back" href="/#research">{{ icon("back") }}Research</a>
+    <a class="text-link page__back" href="{{ route('research') }}">{{ icon("back") }}Research</a>
     <p class="page__eyebrow page__eyebrow--status">{{ research.status }}, {{ research.venue }}, {{ research.venue_location }}</p>
     <h1 class="page__title">{{ research.short_title }}</h1>
     <p class="page__deck">{{ research.deck }}</p>

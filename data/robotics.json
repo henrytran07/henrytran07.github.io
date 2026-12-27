@@ -7,7 +7,7 @@
   "links": [
     {"label": "Team website", "icon": "globe", "href": "https://henrytran07.github.io/mtsac_tutorial/"},
     {"label": "Code documentation", "icon": "code", "href": "https://henrytran07.github.io/mtsac_tutorial/documentation.html"},
-    {"label": "Team stats", "icon": "chart", "href": "/mtsac-robotics/team-stats/"}
+    {"label": "Team stats", "icon": "chart", "route": "team-stats"}
   ],
   "role": "I served as the lead programmer of the team, designing and optimizing autonomous routines for competitions where the robot had 30 seconds to score as many points as possible. I also led the programming skills challenge, where our robot achieved 74 points, the highest score in Mt.SAC Robotics Team history and the #1 autonomous skills score in California at the 2026 World Championship.",
   "role_link": {"label": "Watch the World Skills run", "icon": "video", "href": "https://henrytran07.github.io/mtsac_tutorial/video.html"},

@@ -4,13 +4,13 @@
 {% block content %}
 <article class="page wrap">
   <header class="page__header">
-    <a class="text-link page__back" href="/#experience">{{ icon("back") }}Experience</a>
+    <a class="text-link page__back" href="{{ route('experience') }}">{{ icon("back") }}Experience</a>
     <p class="page__eyebrow">{{ robotics.venue }}</p>
     <h1 class="page__title">Mt.SAC Robotics Team</h1>
     <p class="page__deck">{{ robotics.about }}</p>
     <div class="button-row">
       {% for link in robotics.links %}
-      <a class="button {{ 'button--primary' if loop.first else 'button--secondary' }}" href="{{ link.href }}">{{ icon(link.icon) }}{{ link.label }}</a>
+      <a class="button {{ 'button--primary' if loop.first else 'button--secondary' }}" href="{{ route(link.route) if link.route else link.href }}">{{ icon(link.icon) }}{{ link.label }}</a>
       {% endfor %}
     </div>
   </header>
@@ -37,7 +37,7 @@
       <h2 class="row__title" id="robotics-result">Result</h2>
       <div class="row__body">
         <p class="prose">We finished {{ stats.our_rank }}th of {{ stats.count }} teams in Skills at the VEX-U World Championship 2026, with a Skills score of {{ stats.our_score }}.</p>
-        <a class="text-link text-link--accent" href="/mtsac-robotics/team-stats/">{{ icon("chart") }}See where that sits in the field</a>
+        <a class="text-link text-link--accent" href="{{ route('team-stats') }}">{{ icon("chart") }}See where that sits in the field</a>
       </div>
     </section>
 

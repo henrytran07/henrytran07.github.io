@@ -1,7 +1,69 @@
-[{
-  "name": "Programming & Mathematics", 
-  "courses": ["OOP", "DSA", "Linear Algebra", "Differential Equations"]
-}, {
-  "name": "EE & Physics", 
-  "courses": ["Electrical Circuit Analysis", "Classical Mechanics", "Electricity & Magnetism", "Waves & Quantum Physics"]
-}]
+{
+  "terms": [
+    {
+      "term": "Fall 2026",
+      "school": "UCLA",
+      "courses": [
+        {
+          "code": "ECE 102",
+          "title": "Systems and Signals",
+          "category": "Signals and systems",
+          "topics": [
+            "Linear time-invariant systems",
+            "convolution",
+            "Fourier analysis",
+            "Laplace transforms",
+            "frequency response",
+            "filtering",
+            "sampling theory"
+          ]
+        },
+        {
+          "code": "ECE 2",
+          "title": "Physics for Electrical Engineers",
+          "category": "Semiconductor devices",
+          "topics": [
+            "Semiconductor physics",
+            "carrier transport",
+            "PN junctions",
+            "diodes",
+            "optoelectronic devices"
+          ]
+        },
+        {
+          "code": "ECE 3",
+          "title": "Introduction to Electrical Engineering",
+          "category": "Circuits and embedded systems",
+          "topics": [
+            "Circuit analysis",
+            "embedded systems",
+            "microcontroller programming",
+            "sensors",
+            "feedback control",
+            "autonomous robotics"
+          ]
+        }
+      ]
+    }
+  ],
+  "earlier": [
+    {
+      "name": "Programming & Mathematics",
+      "courses": [
+        "OOP",
+        "DSA",
+        "Linear Algebra",
+        "Differential Equations"
+      ]
+    },
+    {
+      "name": "EE & Physics",
+      "courses": [
+        "Electrical Circuit Analysis",
+        "Classical Mechanics",
+        "Electricity & Magnetism",
+        "Waves & Quantum Physics"
+      ]
+    }
+  ]
+}

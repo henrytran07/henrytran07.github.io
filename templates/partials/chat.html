@@ -1,25 +1,41 @@
+{% set starters = [
+  "Take me back home." if page.id == "cv" else "Take me to Henry's CV.",
+  "Explore Henry's projects.",
+  "What research has Henry done?",
+  "What courses has Henry completed?",
+  "Tell me about Henry's technical skills."
+] %}
+<script type="application/json" id="site-routes">{{ public_routes | tojson }}</script>
+
 <button class="chat-launcher" type="button" data-chat-open aria-expanded="false" aria-controls="chat-panel">
   {{ icon("chat") }}Ask loc ai
 </button>
 
 <section class="chat" id="chat-panel" role="dialog" aria-label="loc ai, Henry's portfolio assistant" hidden>
-  <header class="chat__header">
+  <div class="chat__header">
     <h2 class="chat__title">loc ai <span>beta</span></h2>
     <button class="icon-button" type="button" data-chat-clear aria-label="Clear conversation" title="Clear conversation">{{ icon("trash") }}</button>
     <button class="icon-button" type="button" data-chat-close aria-label="Close chat" title="Close chat">{{ icon("close") }}</button>
-  </header>
+  </div>
 
   <div class="chat__log" data-chat-log role="log" aria-live="polite" aria-label="Conversation" tabindex="0">
     <div class="chat__empty" data-chat-empty>
-      <p>Hello there. You can ask me about anything, or tell me about your day :)</p>
-      <p>I answer from what Henry has published about his research, experience, and projects.</p>
-      <div class="chat__suggestions" aria-label="Suggested questions">
-        <button type="button" data-chat-suggestion>What is Henry's research paper about?</button>
-        <button type="button" data-chat-suggestion>What did Henry do on the robotics team?</button>
-        <button type="button" data-chat-suggestion>Which projects has Henry built?</button>
+      <p>Hello there. Ask me about Henry, or tell me where to take you :)</p>
+      <div class="chat__suggestions" role="group" aria-label="Suggested questions">
+        {% for prompt in starters %}
+        <button type="button" data-chat-suggestion>{{ prompt }}</button>
+        {% endfor %}
       </div>
+      <nav class="chat__quick" aria-label="Quick navigation">
+        <span>Jump to</span>
+        {% for id in ["cv", "projects", "research", "resume"] if id != page.id %}
+        <a href="{{ route(id) }}" data-chat-route="{{ id }}">{{ "Resume" if id == "resume" else routes[id].label }}</a>
+        {% endfor %}
+      </nav>
     </div>
   </div>
+
+  <div class="chat__followups" data-chat-followups role="group" aria-label="Suggested follow-ups" hidden></div>
 
   <form class="chat__form" data-chat-form>
     <label class="visually-hidden" for="chat-input">Message loc ai</label>

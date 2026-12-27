@@ -4,7 +4,7 @@
 {% block content %}
 <div class="page wrap">
   <header class="page__header">
-    <a class="text-link page__back" href="/#about">{{ icon("back") }}About</a>
+    <a class="text-link page__back" href="{{ route('about') }}">{{ icon("back") }}About</a>
     <h1 class="page__title">Misc</h1>
     <p class="page__deck">{{ misc.intro }}</p>
   </header>
@@ -33,7 +33,7 @@
       {% if notes %}
       <ul class="note-list">
         {% for note in notes %}
-        <li><a href="{{ note.path }}"><strong>{{ note.title }}</strong><span>{{ note.topic }}</span></a></li>
+        <li><a href="{{ route("note-" ~ note.path.strip("/").split("/")[-1]) }}"><strong>{{ note.title }}</strong><span>{{ note.topic }}</span></a></li>
         {% endfor %}
       </ul>
       {% else %}

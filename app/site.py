@@ -12,21 +12,12 @@ import markdown
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
+from . import routes as route_registry
+
 BASE = Path(__file__).resolve().parent.parent
 TEMPLATES = BASE / "templates"
 PROJECT_FILTER_MIN = 5
 HISTOGRAM_BIN = 20
-
-NAV = [
-    {"key": "home", "label": "Home", "anchor": "top"},
-    {"key": "about", "label": "About", "anchor": "about"},
-    {"key": "experience", "label": "Experience", "anchor": "experience"},
-    {"key": "research", "label": "Research", "anchor": "research"},
-    {"key": "projects", "label": "Projects", "anchor": "projects"},
-    {"key": "cv", "label": "CV", "href": "/cv/"},
-    {"key": "contact", "label": "Contact", "anchor": "contact"},
-]
-
 
 def load(relative):
     return json.loads((BASE / relative).read_text(encoding="utf-8"))
@@ -155,31 +146,36 @@ def team_stats(our_team):
 def content():
     site = load("data/site.json")
     projects = load("data/projects.json")
+    research = load("data/research.json")
     robotics = load("data/robotics.json")
+    notes = load_notes()
+    registry = route_registry.build(site, projects, research, notes)
     categories = []
     for project in projects:
-        project["path"] = f"/projects/{project['slug']}/"
+        project["path"] = registry[project["slug"]]["path"]
         for category in project["categories"]:
             if category not in categories:
                 categories.append(category)
     return {
         "site": site,
-        "nav": NAV,
+        "routes": registry,
+        "public_routes": route_registry.public(registry),
+        "nav": route_registry.NAV,
         "experience": load("data/experience.json"),
         "projects": projects,
         "project_categories": categories,
         "show_project_filters": len(projects) >= PROJECT_FILTER_MIN,
-        "research": load("data/research.json"),
+        "research": research,
         "robotics": robotics,
         "misc": load("data/misc.json"),
-        "notes": load_notes(),
+        "notes": notes,
         "stats": team_stats(robotics["stats"]["our_team"]),
         "cv": {
             "education": load("cv_doc/education.json"),
             "projects": load("cv_doc/projects.json"),
             "coursework": load("cv_doc/coursework.json"),
             "skills": load("cv_doc/skills.json"),
-            "updated": "August 2026",
+            "updated": load("cv_doc/meta.json")["updated"],
         },
         "asset_version": asset_version(),
         "slugify": slugify,
@@ -188,18 +184,20 @@ def content():
 
 def pages():
     data = content()
+    registry = data["routes"]
     research = data["research"]
+    headline = " \u00b7 ".join(data["site"]["headline"])
     listing = [
         {
-            "path": "/",
+            "id": "home",
             "template": "home.html",
             "key": "home",
-            "title": "Henry Tran | Electrical Engineering @ UCLA, Machine Learning & Software Engineering",
-            "description": "Henry Tran is an electrical engineering student at UCLA working on machine learning research, robotics, and software engineering.",
+            "title": f"Henry Tran | {headline}",
+            "description": "Henry Tran is an aspiring software engineer studying electrical engineering at UCLA, with work in machine learning, intelligent systems, and robotics.",
             "priority": "1.0",
         },
         {
-            "path": "/cv/",
+            "id": "cv",
             "template": "cv.html",
             "key": "cv",
             "title": "CV | Henry Tran",
@@ -207,7 +205,7 @@ def pages():
             "priority": "0.8",
         },
         {
-            "path": f"/{research['slug']}/",
+            "id": research["slug"],
             "template": "before-you-scale.html",
             "key": "research",
             "title": f"{research['short_title']} | Henry Tran",
@@ -216,7 +214,7 @@ def pages():
             "priority": "0.9",
         },
         {
-            "path": "/mtsac-robotics/",
+            "id": "robotics",
             "template": "mtsac-robotics.html",
             "key": "experience",
             "title": "Mt.SAC Robotics | Henry Tran",
@@ -224,7 +222,7 @@ def pages():
             "priority": "0.8",
         },
         {
-            "path": "/mtsac-robotics/team-stats/",
+            "id": "team-stats",
             "template": "team-stats.html",
             "key": "experience",
             "title": "Team Stats | Mt.SAC Robotics",
@@ -232,7 +230,7 @@ def pages():
             "priority": "0.5",
         },
         {
-            "path": "/misc/",
+            "id": "misc",
             "template": "misc.html",
             "key": "misc",
             "title": "Misc | Henry Tran",
@@ -242,7 +240,7 @@ def pages():
     ]
     for project in data["projects"]:
         listing.append({
-            "path": project["path"],
+            "id": project["slug"],
             "template": "project.html",
             "key": "projects",
             "title": f"{project['name']} | Henry Tran",
@@ -253,7 +251,7 @@ def pages():
         })
     for note in data["notes"]:
         listing.append({
-            "path": note["path"],
+            "id": f"note-{note['path'].strip('/').split('/')[-1]}",
             "template": "note.html",
             "key": "misc",
             "title": f"{note['title']} | Henry Tran",
@@ -261,10 +259,13 @@ def pages():
             "priority": "0.3",
             "extra": {"note": note},
         })
+    for page in listing:
+        page["path"] = registry[page["id"]]["path"]
     return listing
 
 
 NOT_FOUND = {
+    "id": "",
     "path": "/404.html",
     "template": "404.html",
     "key": "",
@@ -291,6 +292,7 @@ def environment():
         lstrip_blocks=True,
     )
     env.filters["as_person"] = lambda name: {"@type": "Person", "name": name}
+    env.globals["route"] = lambda destination: content()["routes"][destination]["href"]
     return env
 
 

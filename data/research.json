@@ -7,7 +7,12 @@
   "venue_location": "San Francisco",
   "status": "Accepted",
   "year": "2026",
-  "authors": ["Saksham Kapoor", "Henry Tran", "Edward Lue Chee Lip", "Charlotte Le"],
+  "authors": [
+    "Saksham Kapoor",
+    "Henry Tran",
+    "Edward Lue Chee Lip",
+    "Charlotte Le"
+  ],
   "me": "Henry Tran",
   "summary": "We tested whether a small verifier model learns better when its teacher can see a worked solution while scoring each reasoning step. The teacher did benefit from the extra information, but the 1.5B student never inherited it: both training conditions were statistically indistinguishable, and neither beat a majority-vote baseline.",
   "contributions": [
@@ -15,9 +20,38 @@
     "Ran fixed-student ablations to trace a failed distillation to label rendering rather than model capacity, recovering 0.61 → 0.74 ROC-AUC at 0.3 GPU-hours versus a ~15 GPU-hour recipe sweep."
   ],
   "links": [
-    {"label": "Paper on OpenReview", "icon": "file", "href": "https://openreview.net/forum?id=gKNwyhDxPk"},
-    {"label": "PDF", "icon": "file", "href": "https://github.com/edward-lcl/feedback-distillation/blob/b80a1d0df7235c72a68c031f6985d747d56f3bca/paper/slfd_colm_er_final.pdf"},
-    {"label": "Code", "icon": "github", "href": "https://github.com/edward-lcl/feedback-distillation"}
+    {
+      "label": "Paper on OpenReview",
+      "icon": "file",
+      "href": "https://openreview.net/forum?id=gKNwyhDxPk",
+      "aliases": [
+        "openreview",
+        "open review",
+        "paper on openreview"
+      ],
+      "id": "paper-openreview"
+    },
+    {
+      "label": "PDF",
+      "icon": "file",
+      "href": "https://github.com/edward-lcl/feedback-distillation/blob/b80a1d0df7235c72a68c031f6985d747d56f3bca/paper/slfd_colm_er_final.pdf",
+      "aliases": [
+        "paper pdf",
+        "pdf of the paper"
+      ],
+      "id": "paper-pdf"
+    },
+    {
+      "label": "Code",
+      "icon": "github",
+      "href": "https://github.com/edward-lcl/feedback-distillation",
+      "aliases": [
+        "research code",
+        "paper code",
+        "feedback distillation repo"
+      ],
+      "id": "paper-code"
+    }
   ],
   "sections": [
     {
