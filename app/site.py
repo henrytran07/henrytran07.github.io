@@ -204,7 +204,7 @@ def pages():
             "template": "home.html",
             "key": "home",
             "title": f"Henry Tran | {headline}",
-            "description": "Henry Tran is an electrical engineering student at UCLA looking for software engineering, machine learning, and hardware internships.",
+            "description": "Henry Tran is a UCLA electrical engineering student: ML research accepted to the COLM 2026 ER Workshop, 13th worldwide in VEX U Skills, seeking internships.",
             "priority": "1.0",
         },
         {
